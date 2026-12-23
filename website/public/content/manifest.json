@@ -1,0 +1,207 @@
+{
+  "series": "From Hello to Shipped",
+  "tagline": "Modern HTML & CSS from First Principles to Production",
+  "author": "Sean Wong",
+  "books": [
+    {
+      "id": "main-book",
+      "kind": "main",
+      "title": "Main Book — Modern HTML & CSS from First Principles to Production",
+      "subtitle": "14 chapters + 2 appendices · complete instructional text",
+      "chapters": 14,
+      "jsonFile": "content/books/main-book.json",
+      "pdfFile": "content/books/main-book.pdf",
+      "pages": 76,
+      "minutes": 450
+    },
+    {
+      "id": "companion-workbook",
+      "kind": "workbook",
+      "title": "Companion Workbook — Labs, Clinic & Answer Keys",
+      "subtitle": "10 labs + debugging clinic + worksheets + complete answer keys",
+      "chapters": 10,
+      "jsonFile": "content/books/companion-workbook.json",
+      "pdfFile": "content/books/companion-workbook.pdf",
+      "pages": 40,
+      "minutes": 300
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "part-00-introduction",
+      "part": 0,
+      "title": "Introduction.Md",
+      "file": "content/tutorials/part-00-introduction.md",
+      "minutes": 25
+    },
+    {
+      "id": "part-01-how-the-web-works",
+      "part": 1,
+      "title": "How The Web Works.Md",
+      "file": "content/tutorials/part-01-how-the-web-works.md",
+      "minutes": 45
+    },
+    {
+      "id": "part-02-html-fundamentals",
+      "part": 2,
+      "title": "Html Fundamentals.Md",
+      "file": "content/tutorials/part-02-html-fundamentals.md",
+      "minutes": 60
+    },
+    {
+      "id": "part-03-css-fundamentals",
+      "part": 3,
+      "title": "Css Fundamentals.Md",
+      "file": "content/tutorials/part-03-css-fundamentals.md",
+      "minutes": 75
+    },
+    {
+      "id": "part-04-box-model",
+      "part": 4,
+      "title": "Box Model.Md",
+      "file": "content/tutorials/part-04-box-model.md",
+      "minutes": 60
+    },
+    {
+      "id": "part-05-flow-positioning",
+      "part": 5,
+      "title": "Flow Positioning.Md",
+      "file": "content/tutorials/part-05-flow-positioning.md",
+      "minutes": 60
+    },
+    {
+      "id": "part-06-flexbox",
+      "part": 6,
+      "title": "Flexbox.Md",
+      "file": "content/tutorials/part-06-flexbox.md",
+      "minutes": 75
+    },
+    {
+      "id": "part-07-css-grid",
+      "part": 7,
+      "title": "Css Grid.Md",
+      "file": "content/tutorials/part-07-css-grid.md",
+      "minutes": 75
+    },
+    {
+      "id": "part-08-responsive",
+      "part": 8,
+      "title": "Responsive.Md",
+      "file": "content/tutorials/part-08-responsive.md",
+      "minutes": 90
+    },
+    {
+      "id": "part-09-tokens-typography-motion",
+      "part": 9,
+      "title": "Tokens Typography Motion.Md",
+      "file": "content/tutorials/part-09-tokens-typography-motion.md",
+      "minutes": 75
+    },
+    {
+      "id": "part-10-components-bem-architecture",
+      "part": 10,
+      "title": "Components Bem Architecture.Md",
+      "file": "content/tutorials/part-10-components-bem-architecture.md",
+      "minutes": 90
+    },
+    {
+      "id": "part-11-production-deploy",
+      "part": 11,
+      "title": "Production Deploy.Md",
+      "file": "content/tutorials/part-11-production-deploy.md",
+      "minutes": 120
+    }
+  ],
+  "comics": [
+    {
+      "id": "cartoon-a11y",
+      "title": "The Wide Door",
+      "caption": "Accessibility is the ramp built before anyone asks. Everyone walks through.",
+      "file": "content/assets/cartoons/cartoon-a11y.png"
+    },
+    {
+      "id": "cartoon-cascade",
+      "title": "The Cascade Waterfall",
+      "caption": "Rules compete; the most specific claim wins. Chapter 4's ladder, as a fountain.",
+      "file": "content/assets/cartoons/cartoon-cascade.png"
+    },
+    {
+      "id": "cartoon-collapse",
+      "title": "The Margin Merger",
+      "caption": "Two gaps meet, the browser keeps the bigger one. Collapse, illustrated.",
+      "file": "content/assets/cartoons/cartoon-collapse.png"
+    },
+    {
+      "id": "cartoon-darkmode",
+      "title": "The Night Shift",
+      "caption": "Dark mode done right: one switch, zero component edits — that is what tokens buy.",
+      "file": "content/assets/cartoons/cartoon-darkmode.png"
+    },
+    {
+      "id": "cartoon-flex-grid",
+      "title": "One Lane or City Blocks?",
+      "caption": "Flexbox vs Grid: one dimension or two. The choosing signpost.",
+      "file": "content/assets/cartoons/cartoon-flex-grid.png"
+    },
+    {
+      "id": "cartoon-gift",
+      "title": "The Gift-Wrapping Box Model",
+      "caption": "Content, padding, border, margin — four layers, one box, zero arithmetic surprises.",
+      "file": "content/assets/cartoons/cartoon-gift.png"
+    },
+    {
+      "id": "cartoon-overflow",
+      "title": "The Overflow Patient",
+      "caption": "A box too small, contents spilling — the debugging clinic's classic case.",
+      "file": "content/assets/cartoons/cartoon-overflow.png"
+    },
+    {
+      "id": "cartoon-ship",
+      "title": "Shipping Day",
+      "caption": "The pipeline is green, the rocket is up, the next deploy is easy.",
+      "file": "content/assets/cartoons/cartoon-ship.png"
+    },
+    {
+      "id": "cartoon-tokens",
+      "title": "Levers, Not Lamps",
+      "caption": "Design tokens: three levers govern the whole room. Systems beat one-off tweaks.",
+      "file": "content/assets/cartoons/cartoon-tokens.png"
+    },
+    {
+      "id": "cartoon-z-index",
+      "title": "The Stacking Podium",
+      "caption": "z-index is local to its context — a private podium, not a global leaderboard.",
+      "file": "content/assets/cartoons/cartoon-z-index.png"
+    }
+  ],
+  "videos": [
+    {
+      "id": "resource-mdn-learn-css",
+      "title": "MDN — Learn CSS (structured course with embedded demos)",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS",
+      "category": "reference",
+      "description": "Mozilla's structured CSS course — the canonical companion reading for the box model, selectors, and layout modules."
+    },
+    {
+      "id": "resource-webdev-learn",
+      "title": "web.dev — Learn CSS (interactive, by the Chrome team)",
+      "url": "https://web.dev/learn/css",
+      "category": "interactive",
+      "description": "Google Chrome team's interactive CSS course; pairs well with Parts 4-8 of this series."
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-first-ship",
+      "title": "The First Ship",
+      "description": "A short story about the first deploy — and why small commits save weekends.",
+      "text": "The build was green at 11:47 on a Tuesday, and Amara did not believe it. Fourteen chapters, ten labs, one hero that had refused to center on a Tuesday three weeks ago. She pressed refresh on the live URL twice, then a third time, as if the page might confess to being localhost. It did not. It was just there — HTTPS padlock, real URL, her name in the footer. The commit history told the honest story: 43 commits, six of them titled 'fix hero (again)', one titled 'do not touch cascade at 2am'. Her favorite was the smallest one: 'reserve image space; CLS 0.31 -> 0.02'. One line. The whole page had stopped jumping. She typed the URL into the team chat, closed the laptop, and went to make tea. Shipping, she decided, is mostly remembering to press Enter on the right Tuesday."
+    },
+    {
+      "id": "story-cascade-court",
+      "title": "The Specificity Court",
+      "description": "A short parable about a stylesheet that grew teeth — and the day it learned layers.",
+      "text": "The stylesheet had grown teeth over two years: an ID here, an !important there, a 9999 somewhere near the bottom that everyone was afraid to remove. When the marketing team asked for a green button, Priya wrote .btn--green — and nothing happened. The button stayed orange, owned by a rule written the previous spring by someone who had left the company. In DevTools the truth was laid bare: crossed-out lines, specificity scores, one !important wearing a crown. She did not fight it. She deleted the crown, moved third-party styles into their own cascade layer, and declared the constitution at the top of the file: reset, tokens, base, components, utilities. The green button worked the first time. The senior engineer said 'you fixed it the boring way' — and Priya took it as the compliment it was."
+    }
+  ]
+}

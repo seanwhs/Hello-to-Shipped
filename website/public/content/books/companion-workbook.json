@@ -1,0 +1,1556 @@
+{
+ "id": "companion-workbook",
+ "title": "From Hello to Shipped — The Companion Workbook",
+ "subtitle": "Ten hands-on labs, a debugging clinic, architecture worksheets, and complete worked answer keys.",
+ "kind": "workbook",
+ "author": "Sean Wong",
+ "edition": "Draft Edition",
+ "front": [
+  {
+   "title": "About the Author",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Sean Wong** is an Enterprise Architect, AI-Native Full-Stack Developer, and ACTA-certified Technical Trainer based in Singapore. He works at the intersection of agentic AI engineering and cybersecurity operations, designing secure, AI-augmented systems for high-stakes environments. Through training in Singapore and regulated industries, he helps engineers and technical leaders move from experimental AI pilots to resilient production systems."
+    },
+    {
+     "t": "p",
+     "text": "Sean has spent years teaching front-end fundamentals to complete beginners and to senior engineers who discovered that nobody had ever actually explained the box model to them. His training philosophy is the one this book follows: nothing useful is hidden behind jargon, every claim is demonstrated with runnable code, and every chapter ends with something you can verify with your own eyes before you move on."
+    },
+    {
+     "t": "p",
+     "text": "When he is not designing systems or teaching, Sean writes about the craft of shipping dependable software, mentors career-switchers into their first engineering roles, and maintains the SproutBox project you will build in this book. He can usually be found explaining to anyone who will listen why `margin: auto` is doing something completely different from what they think."
+    }
+   ]
+  },
+  {
+   "title": "How to Use This Workbook",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This workbook is the doing half of the pair. The Main Book explains; this book makes you prove it to yourself. Every lab builds a real file, every checkpoint is observable in the browser, and every answer is worked in full in the Answer Keys."
+    },
+    {
+     "t": "h2",
+     "text": "The rhythm of a lab"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "**Objective** — what you will be able to do afterwards.",
+      "**Briefing** — the professional context and the trap to avoid.",
+      "**Tasks** — numbered steps; do them in order, verifying as you go.",
+      "**Checkpoints** — observable facts, not feelings.",
+      "**Stretch** — optional, but where mastery lives.",
+      "**Self-review checklist** — tick honestly (interactive on this site); compare with the Answer Keys."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Labs 01–05 support Chapters 1–6; Labs 06–09 support the layout and craft chapters; Lab 10 ships SproutBox. The Debugging Clinic and Architecture Worksheet are reference tools — use them at any point."
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "lab01",
+   "n": 1,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 01 · Your First Page, Verified",
+   "kicker": "Supports Chapters 1–2",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Stand up the professional workspace and ship a verified hello-world page: local server, two browsers, DevTools checklist, and a clean project tree."
+    },
+    {
+     "t": "p",
+     "text": "Every later lab assumes this one works. The deliverable is small on purpose — the *verification habit* is the actual product. You will use the four-point checklist from Chapter 2 until it is reflex."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Build the workshop"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Install VS Code, enable Format On Save for HTML and CSS, and add the Live Server extension.",
+      "Install a second browser (Firefox if you work in Chrome, or vice versa).",
+      "Create the folder `hello-world/` with subfolders `css/`, `js/`, `img/`."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — Write the page"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Type (do not paste) `index.html` with the full document skeleton from Chapter 2.3 — DOCTYPE, lang, charset, viewport, title, stylesheet link.",
+      "Type `css/style.css` with one rule for `body` and one rule for a `.welcome` class.",
+      "Open the folder with Live Server and confirm the URL starts with `http://127.0.0.1`."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Verify like an engineer"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Run the four-point checklist: console clean, styles connected, second browser, 375px width.",
+      "Change the `<h1>` text, save, and confirm live reload updates without a manual refresh.",
+      "Run the zoom test at 200% and record what you see."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "starter index.html — fix the three deliberate gaps",
+     "code": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <!-- gap 1: the viewport meta is missing -->\n  <title>Fix me</title>\n  <!-- gap 2: no stylesheet link -->\n</head>\n<body>\n  <h1>Hello, world.</h1>\n  <p>My first verified page.</p>\n  <!-- gap 3: lang attribute is missing on <html> -->\n</body>\n</html>"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "The page is served over http://127.0.0.1 (not file://).",
+      "The stylesheet's effect is visible and confirmable in the Elements panel.",
+      "The console shows zero red errors in both browsers.",
+      "At 375px nothing overflows horizontally."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add a `favicon.svg` (a 32×32 teal circle is fine), link it with `<link rel=\"icon\">`, and confirm it appears in the browser tab."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Workshop installed (editor + Live Server + second browser)",
+      "Folder tree: index.html, css/, js/, img/",
+      "Skeleton complete: DOCTYPE, lang, charset, viewport, title, stylesheet",
+      "Four-point checklist passed in both browsers",
+      "Zoom test at 200% passed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab02",
+   "n": 2,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 02 · Semantic Skeletons: The DevByte Post",
+   "kicker": "Supports Chapter 3",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Build a complete blog-post page whose landmark structure, heading hierarchy, links, and media would satisfy a screen-reader user, a crawler, and a designer — in that order."
+    },
+    {
+     "t": "p",
+     "text": "You are building the first real page of the **devbyte-blog** project. Copy is provided below (sample data); your job is to choose the *right elements* for each piece. Every decision should be answerable with \"because it means this\", never \"because it looks like that\"."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Landmarks first"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Create `devbyte-blog/index.html` with the full skeleton.",
+      "Add `header` (brand + nav), `main` (one `article`), `footer` (copyright) landmarks.",
+      "Give the nav `aria-label=\"Main\"` and the active link `aria-current=\"page\"`."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — The content, semantically"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Mark up the post copy below: one `h1`, three `h2` sections, paragraphs, one `ul`, one `ol`.",
+      "Include one `figure`/`figcaption` pair with an image that has real `alt` text and explicit `width`/`height`.",
+      "Mark the publish date with `<time datetime=\"…\">`."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Validate"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Run the page through validator.w3.org and fix every error it reports.",
+      "Tab through the page: every link must be reachable and visibly focused.",
+      "Listen to the page with your OS screen reader for 60 seconds — does the outline make sense by ear?"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Sample content (invented for practice).** Sample post copy (invented for this course): title \"CSS Custom Properties, explained with coffee\"; byline \"By Sean Wong, 14 March 2026\"; sections: The two-scoops rule / Where I use them / What not to tokenize; includes one ordered list of three steps and one unordered list of two bullet items."
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Exactly one h1; heading levels never skip.",
+      "All five landmarks present where meaningful (header, nav, main, article, footer).",
+      "Validator reports zero errors.",
+      "Image has descriptive alt text and explicit dimensions."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add a second page (`about.html`), link the two pages both ways, and re-run the validator on both."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Landmarks: header / nav / main / article / footer",
+      "One h1, no skipped heading levels",
+      "figure + figcaption with real alt text and dimensions",
+      "time element with machine-readable datetime",
+      "W3C validator: zero errors",
+      "Keyboard pass: all links reachable and focused"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab03",
+   "n": 3,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 03 · The Selector Gym",
+   "kicker": "Supports Chapter 4",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Train selector fluency and specificity reading until the cascade stops being mysterious: fifteen targets, three escalation rounds, one DevTools showdown."
+    },
+    {
+     "t": "p",
+     "text": "Build `layout-lab/selectors.html` containing the HTML given below, then write CSS that hits each target with the *lowest-specificity selector that works*. Round 1 forbids classes; round 2 forbids ids; round 3 asks you to explain who wins and why."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Round 1 (types only)"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Style all paragraphs with ink color; headings with the brand teal.",
+      "Make list items inside `.menu` italic without classes on the `li`s.",
+      "Give the first paragraph after each `h2` a top margin of 0 (adjacent sibling)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — Round 2 (classes and pseudo)"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Add `.card` to two sections; style cards with surface fill and rounded corners.",
+      "Make `.card:hover` lift the card 2px with a transition.",
+      "Use `:is(h1, h2, h3)` once to set line-height 1.15 on all headings with a single rule."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Round 3 (the showdown)"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Add the two conflicting rules below, predict the winner *before* refreshing, then check the Elements panel.",
+      "Write down the specificity tuples for both rules and confirm DevTools agrees.",
+      "Fix the fight by deleting a selector (not by adding !important)."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "layout-lab/selectors.html — structure you must not change",
+     "code": "<main class=\"gym\">\n  <h1>The Selector Gym</h1>\n  <p>Round one: types only.</p>\n  <section class=\"card\">\n    <h2>Card one</h2>\n    <p>Hit me with a class.</p>\n    <ul class=\"menu\">\n      <li>Squat — type selector</li>\n      <li>Press — descendant selector</li>\n    </ul>\n  </section>\n  <section class=\"card\">\n    <h2>Card two</h2>\n    <p>Hover me.</p>\n  </section>\n  <p id=\"leaderboard\">Round three happens here.</p>\n</main>"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "the round-3 conflict — who wins, and why?",
+     "code": "/* Rule A */\n.gym #leaderboard { color: #ff6a3b; }\n\n/* Rule B */\nmain .gym p#leaderboard { color: #15857a; }"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Round 1 completed with zero class selectors.",
+      ":is() used for the heading group.",
+      "Round-3 prediction written down before checking DevTools.",
+      "Conflict resolved by simplifying a selector, not !important."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add `a[href^=\"https\"]` styling for external links and an `li:nth-child(2n)` zebra on the menu — attribute and position selectors in one stretch."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Round 1: types only, all three targets hit",
+      "Round 2: cards, hover transition, :is() group",
+      "Round 3: prediction recorded, tuples computed",
+      "DevTools Elements panel used to confirm the winner",
+      "No !important anywhere in the file"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab04",
+   "n": 4,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 04 · Box Model Autopsy",
+   "kicker": "Supports Chapter 5",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Predict the exact rendered width of five boxes on paper, then prove your predictions in DevTools — and rebuild one card to spec using border-box thinking."
+    },
+    {
+     "t": "p",
+     "text": "The box model is physics, and physics can be drilled. You will compute rendered widths by hand (sample arithmetic, but check it in the browser), then build a pixel-spec card that is only solvable with `box-sizing: border-box`."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Compute (on paper)"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Box A: `width: 200px`, default content-box, `padding: 20px`, `border: 2px` — rendered width?",
+      "Box B: same but `box-sizing: border-box` — rendered width?",
+      "Box C: `width: 200px`, `padding: 20px`, `margin: 30px` both sides, border-box — outer footprint?",
+      "Write your four numbers down before touching the browser."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — Prove (in DevTools)"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Build `layout-lab/boxes.html` with the three boxes and distinct backgrounds.",
+      "Open the Elements panel and compare the box diagram's numbers against your predictions.",
+      "One mismatch? Recompute, re-check, and write down what you misjudged."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Build to spec"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Card spec: exactly 320px wide, 16px padding, 1px border, 12px gap between two columns inside.",
+      "Implement with border-box and confirm 320px in DevTools (content will be 286px — explain why).",
+      "Add the modern reset first; without it the task is harder for no reason."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "layout-lab/boxes.css — the three subjects",
+     "code": ".box-a {\n  width: 200px;\n  padding: 20px;\n  border: 2px solid #15857a;\n  /* default content-box - what is the rendered width? */\n}\n\n.box-b {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 2px solid #ff6a3b;\n}\n\n.box-c {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  margin-inline: 30px;\n  background: #faefd6;\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Predictions written before verification.",
+      "All three rendered widths confirmed in the DevTools box diagram.",
+      "Spec card measures exactly 320px.",
+      "The 286px content-width question answered in one sentence."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add Box D with `margin-inline: auto` and `width: min(100% - 3rem, 320px)` — resize the window and describe in one sentence what min() is doing."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Four numbers predicted on paper",
+      "DevTools box diagram used as ground truth",
+      "Modern reset present in the stylesheet",
+      "320px spec card verified",
+      "min() stretch attempted and described"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab05",
+   "n": 5,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 05 · Flow, Position and the Sticky Navbar",
+   "kicker": "Supports Chapter 6",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Assemble the three positioning patterns real pages need: an absolute badge anchored correctly, a stacking-context z-index fix, and a CSS-only sticky navbar."
+    },
+    {
+     "t": "p",
+     "text": "Positioning is a small tool used precisely. This lab is three micro-challenges in `layout-lab/positioning.html` — each starts from broken code you must diagnose before fixing. Diagnosis first: what is the browser doing, *and why is that reasonable*?"
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — The runaway badge"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Render the broken snippet: the badge lands in the page's top-right corner, not on the button.",
+      "Explain why (which ancestor is the positioning anchor?).",
+      "Fix with one line, and confirm the badge sits on the button."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — The z-index that wouldn't fight"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Render the second snippet: `.overlay` has z-index 999 but sits *under* `.hero-card`.",
+      "Find the stacking context that traps the overlay (hint: a transform on an ancestor).",
+      "Fix it with `isolation` or by removing the transform — document which and why."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Sticky navbar, production-grade"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Build a tall page (enough paragraphs to scroll) with a sticky header.",
+      "Give it an opaque background, a page-level z-index of 10, and a bottom hairline.",
+      "Break it on purpose with `overflow: hidden` on a parent — then remove it and note the symptom."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "the two broken snippets to diagnose",
+     "code": "<!-- Snippet 1: the runaway badge -->\n<button class=\"inbox-link\">\n  Inbox\n  <span class=\"badge\">3</span>\n</button>\n\n<!-- Snippet 2: the trapped overlay -->\n<section class=\"hero\" style=\"transform: translateY(0);\">\n  <div class=\"hero-card\">I always win</div>\n</section>\n<div class=\"overlay\">z-index 999… and losing</div>"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Badge anchored to the button with one added line.",
+      "The trapping stacking context identified by name.",
+      "Sticky nav stays pinned with an opaque background.",
+      "The overflow:hidden breakage observed and explained."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add a `position: fixed` cookie banner that respects `prefers-reduced-motion` on its entrance transition — and dismisses itself with the `hidden` attribute."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Runaway badge fixed (relative anchor)",
+      "Stacking-context trap explained and fixed",
+      "Sticky navbar: opaque, z-index 10, hairline",
+      "overflow:hidden symptom reproduced and removed",
+      "All fixes keep the page free of horizontal scroll"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab06",
+   "n": 6,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 06 · Flexbox Repertoire",
+   "kicker": "Supports Chapter 7",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Build the five canonical flexbox recipes from memory — navbar, media object, centering, wrapping actions, and a self-wrapping card row — then debug a broken flex layout with the three-question method."
+    },
+    {
+     "t": "p",
+     "text": "Flexbox is muscle memory, not trivia. Recipes first (no peeking), then the debugging drill in `layout-lab/flex-debug.html`. Every recipe gets built in `sprout-ui/flex-recipes.html` so your component gallery grows as you go."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Five recipes, closed book"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Navbar: brand left, links center via `flex: 1`, actions right via `margin-inline-start: auto`.",
+      "Media object: fixed avatar, `flex: 1; min-width: 0` body.",
+      "Perfect centering with the flexbox pair (then again with grid `place-items`).",
+      "Wrapping button group with `gap` and `justify-content: flex-end`.",
+      "Card row with `flex: 1 1 18rem` — resize the window and watch the wrap point."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — The three questions"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Open the broken snippet below and answer: which direction is the main axis? Who distributes space along it? Who aligns across it?",
+      "Fix the layout with the smallest possible change.",
+      "Then fix the second bug: a long URL exploding the row — one line cures it."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Column trap"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Change the navbar to `flex-direction: column` and observe what happens to justify-content and align-items.",
+      "Restore the row. Write one sentence in your notes: \"when axes swap, ______ swaps with them\"."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "layout-lab/flex-debug.css — broken on two counts",
+     "code": ".toolbar {\n  display: flex;\n  gap: 1rem;\n}\n\n.toolbar .title {\n  flex: 1;\n  /* bug 1: this long URL blows the row out of the viewport */\n}\n\n.toolbar .spacer {\n  flex: 1;\n}\n\n.toolbar .cta {\n  flex: none;\n  justify-content: center;   /* bug 2: does nothing here - why? */\n  align-items: flex-end;\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "All five recipes rebuilt from memory (notes closed).",
+      "Bug 1 fixed with min-width: 0 on the title.",
+      "Bug 2 explained (justify-content targets children of a flex *container*, not the item).",
+      "Column-swap sentence written down."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Rebuild recipe 5 with Grid (`auto-fit` + `minmax`) and write a two-line verdict: when would you prefer each?"
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Navbar / media object / centering / actions / card row built",
+      "min-width: 0 applied where content can explode",
+      "justify-content vs align-items mix-up explained",
+      "Axis-swap behavior demonstrated in column mode",
+      "Grid variant of the card row attempted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab07",
+   "n": 7,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 07 · Grid Dashboards and Named Maps",
+   "kicker": "Supports Chapter 8",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Ship two grids: the classic named-area page map that re-routes on mobile without touching HTML, and an auto-fit card dashboard with subgrid-aligned card internals."
+    },
+    {
+     "t": "p",
+     "text": "Grid's superpower is declaring *the map* instead of pushing boxes. Lab 07 is two deliverables in `layout-lab/grid.html`. Pay attention to what does *not* change between desktop and mobile: the DOM."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — The named-area page map"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Build the header / sidebar / main / aside / footer layout with `grid-template-areas`.",
+      "Re-route it to a single column below 48rem with one media query.",
+      "Confirm: zero HTML changes between the two layouts."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — The zero-query gallery"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Build a card grid with `repeat(auto-fit, minmax(16rem, 1fr))`.",
+      "Test at 375, 768, 1024 and 1440px — record how many columns appear at each width.",
+      "Switch to `auto-fill` once, observe the orphan-card difference, switch back."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — subgrid internals"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Give each card a title, body and footer row via `grid-template-rows: subgrid`.",
+      "Give one card a much longer body — confirm every card's footer still aligns.",
+      "If subgrid is unavailable in your target browser, apply the documented fallback and note it."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "layout-lab/grid.css — the desktop map to complete",
+     "code": ".page {\n  display: grid;\n  min-height: 100dvh;\n  grid-template-areas:\n    \"header header header\"\n    \"sidebar main  aside\"\n    \"footer footer footer\";\n  grid-template-columns: 16rem 1fr 14rem;\n  grid-template-rows: auto 1fr auto;\n  gap: 1.5rem;\n}\n\n/* Your job: the <=47.99rem re-route (single column, order: header,\n   main, aside, footer) - one media query, no HTML changes. */"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Desktop map renders all five regions in place.",
+      "Mobile re-route is one media query and one new map.",
+      "auto-fit column counts recorded at four widths.",
+      "Footers align across cards with ragged content (subgrid)."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add `grid-auto-flow: dense` and one full-width featured card (`grid-column: 1 / -1`) to the gallery — describe how dense packing backfills around it."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Named-area map built and re-routed responsively",
+      "DOM untouched between desktop and mobile",
+      "auto-fit gallery: no media queries used",
+      "auto-fill vs auto-fit difference observed",
+      "subgrid alignment verified with ragged content"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab08",
+   "n": 8,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 08 · The Responsive Landing Page",
+   "kicker": "Supports Chapter 9",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Build the SproutBox hero + features bands mobile-first: fluid type with clamp(), an additive min-width query set, dvh hero sizing, and responsive images with srcset."
+    },
+    {
+     "t": "p",
+     "text": "This lab starts the real capstone CSS. You will write the *base* (phone) styles first and add exactly two media queries — no max-width rewrites, no desktop-first regrets. Sample images are fine; the discipline is not."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Fluid foundations"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Add the token file's `--text-*` and `--space-*` scales (Chapter 10.2) to a local tokens.css.",
+      "Hero: `min-height: 100dvh` (not 100vh), fluid headline via `--text-4`.",
+      "Container: `width: min(100% - 3rem, 64rem)`; verify no horizontal scroll at 375px."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — Additive breakpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Features band: one column by default; two columns at `min-width: 40rem`; three at `64rem`.",
+      "Hero: text above image by default; two columns at `64rem` using grid areas.",
+      "Record the four device-sweep widths in your notes with the column counts observed."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Responsive images"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Give the hero image `srcset` (400/800/1600w) + `sizes` + explicit width/height.",
+      "Add `loading=\"lazy\"` to below-the-fold images only — the hero stays eager.",
+      "Simulate Fast 3G in the Network panel and note the transfer difference srcset makes."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "sproutbox/css/hero.css — base styles, phone first",
+     "code": ".hero {\n  min-height: 100dvh;\n  display: grid;\n  gap: var(--space-5);\n  align-content: center;\n  padding-block: var(--space-6);\n}\n\n.hero h1 {\n  font-size: var(--text-4);\n  line-height: 1.1;\n  text-wrap: balance;\n}\n\n/* Your job: @media (min-width: 64rem) turns the hero into\n   \"copy left, image right\" using grid-template-areas. */"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "No horizontal scroll at 375px.",
+      "Type scale applied through tokens, no raw px sizes.",
+      "Exactly two min-width queries, both additive.",
+      "srcset + sizes + dimensions on the hero image.",
+      "Lazy loading only below the fold."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add `@container` behavior to a feature card so it switches to its two-column layout based on its own slot, not the viewport."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Fluid type and spacing via tokens",
+      "100dvh hero, no vh bugs",
+      "Two additive min-width queries only",
+      "Device sweep recorded: 375 / 768 / 1024 / 1440",
+      "srcset + sizes + width/height + lazy below fold"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab09",
+   "n": 9,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 09 · Tokens, Dark Mode and Motion",
+   "kicker": "Supports Chapters 10–11",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Theme the capstone like a professional: audit every hard-coded value into tokens, ship dark mode with seven re-declarations, and add motion that honors prefers-reduced-motion."
+    },
+    {
+     "t": "p",
+     "text": "This is the lab where the site starts feeling *designed*. You will first commit the crime (hard-coded values), then confess (tokenize), then enjoy the payoff (a theme switch in minutes). Working file: `sproutbox/css/tokens.css` + `style.css`."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — The token audit"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Grep your stylesheet for hex values and px font sizes; list them.",
+      "Replace each with the matching token from Chapter 10.2 (add tokens you genuinely need).",
+      "Confirm: `style.css` contains zero raw hex values outside tokens.css."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — Dark mode"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Re-declare the seven surface/ink tokens under `prefers-color-scheme: dark`.",
+      "Check contrast: every text/surface pair ≥ 4.5:1 (body) or 3:1 (large/UI).",
+      "Add the optional `[data-theme=\"dark\"]` manual override and wire it to a toggle button."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Motion with meaning"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Add hover transitions to buttons and cards using `--dur-fast` and `--ease-out` (transform + background only).",
+      "Add the hero `rise-in` keyframe with an 80ms stagger.",
+      "Add the reduced-motion collapse block and verify with OS settings that nothing spins."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "before/after — one component, tokenized",
+     "code": "/* Before: six hard-coded decisions */\n.card {\n  background: #f5f1e8;\n  border: 1px solid #d5d0c8;\n  border-radius: 12px;\n  padding: 24px;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);\n  transition: all 200ms;\n}\n\n/* After: governed by the token file */\n.card {\n  background: var(--color-surface);\n  border: 1px solid var(--color-line);\n  border-radius: var(--radius-md);\n  padding: var(--space-5);\n  box-shadow: var(--shadow-2);\n  transition:\n    transform var(--dur-fast) var(--ease-out),\n    box-shadow var(--dur-fast) var(--ease-out);\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Zero raw hex/px sizes outside tokens.css.",
+      "Dark mode via media query + optional manual override.",
+      "Contrast pairs verified at token level.",
+      "Reduced-motion block present and tested.",
+      "No transition: all anywhere."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Build the seasonal re-theme: swap six token values (autumn palette) and time yourself — the target is under five minutes with zero component edits."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Token audit complete (no stragglers)",
+      "Dark mode: automatic + manual toggle",
+      "Contrast verified in both themes",
+      "Motion tokens used everywhere",
+      "prefers-reduced-motion collapse tested"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab10",
+   "n": 10,
+   "part": "Labs — From First Page to Production Gate",
+   "title": "Lab 10 · The Production Gate",
+   "kicker": "Supports Chapters 13–14",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Objective.** Run the full pre-launch gauntlet on SproutBox: a11y smoke tests, Lighthouse with budgets, SEO metadata, and the deploy pipeline — then fix everything it finds."
+    },
+    {
+     "t": "p",
+     "text": "The final lab turns the book's checklists into muscle. You will fail the first audit on purpose-found issues, fix them properly (never the score, the *cause*), and deploy. The deliverable is a live URL and a written audit log."
+    },
+    {
+     "t": "h2",
+     "text": "Task 1 — Accessibility gauntlet"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Keyboard-only pass: every interactive element reachable, visible focus, logical order.",
+      "Screen-reader pass: landmarks announce, images described, form fields labeled.",
+      "Contrast + zoom pass: token-level 4.5:1 / 3:1, layout intact at 200% zoom.",
+      "Fix every failure at the source (semantics, tokens), never with ARIA band-aids."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 2 — Performance + SEO"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Run Lighthouse (mobile) and record scores for Performance, A11y, Best Practices, SEO.",
+      "Fix the top three performance findings (usually images, fonts, or layout shift).",
+      "Complete the SEO head: title, description, canonical, OG tags; verify the link preview.",
+      "Re-run Lighthouse and record the delta."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Task 3 — Deploy"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "git init, commit with a real message, push to a new GitHub repository.",
+      "Add the deploy workflow (Chapter 14.2) and confirm it goes green.",
+      "Open the live URL: check deep-link refresh, 404.html fallback, and HTTPS.",
+      "Run the Table 14.1 production checklist and log each row's result."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "text",
+     "title": "audit log template — fill every row with evidence",
+     "code": "SPROUTBOX PRODUCTION AUDIT — date: ____\n1. Keyboard pass:      PASS / FAIL — evidence: ______\n2. Screen reader:      PASS / FAIL — evidence: ______\n3. Contrast pairs:     PASS / FAIL — worst pair: ______ (ratio: ____)\n4. Zoom 200%:          PASS / FAIL — evidence: ______\n5. Lighthouse mobile:  P __  A __  BP __  SEO __   (before)\n6. Top 3 perf fixes:   1) ______  2) ______  3) ______\n7. Lighthouse after:   P __  A __  BP __  SEO __\n8. SEO head complete:  title / description / canonical / OG — ______\n9. Deploy green:       YES / NO — URL: ______\n10. Deep-link refresh: PASS / FAIL — tested route: ______"
+    },
+    {
+     "t": "h2",
+     "text": "Checkpoints"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Audit log filled with evidence, not vibes.",
+      "Lighthouse 90+ on all four categories (mobile).",
+      "Live URL loads over HTTPS with working deep links.",
+      "Production checklist (Table 14.1) fully ticked."
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Stretch goal",
+     "body": "Add a privacy-respecting analytics beacon and a `sitemap.xml`; confirm the crawler view with a fetch-as-google equivalent (curl the rendered HTML)."
+    },
+    {
+     "t": "h2",
+     "text": "Self-review checklist"
+    },
+    {
+     "t": "checklist",
+     "items": [
+      "Keyboard / screen-reader / contrast / zoom passes logged",
+      "Lighthouse before + after recorded with deltas",
+      "SEO head complete and preview verified",
+      "Repository pushed, workflow green",
+      "Live URL verified (HTTPS, deep links, 404 fallback)",
+      "Production checklist complete"
+     ]
+    }
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "id": "clinic",
+   "title": "The Debugging Clinic",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Ten patients, ten symptoms, ten one-line cures. For each chart: diagnose out loud (what is the browser doing, and why is that reasonable?), then fix. Full answers are in the Answer Keys section — but the diagnosis is the exercise, not the typing."
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-overflow.png",
+     "caption": "The overflow patient: classic Case 6. Diagnosis before treatment, always.",
+     "width": 430
+    },
+    {
+     "t": "h2",
+     "text": "Case 1 — A section's background color will not apply; the DevTools rule is crossed out."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** A more specific `.card .title` rule with a different color **Lesson.** Read the scoreboard: crossed-out = lost the cascade. Fix by matching or lowering specificity."
+    },
+    {
+     "t": "h2",
+     "text": "Case 2 — Two stacked elements show one gap instead of the sum of their margins."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** Margin collapse between siblings **Lesson.** Design margins one-directional, or let a flex/grid parent's `gap` own the spacing."
+    },
+    {
+     "t": "h2",
+     "text": "Case 3 — `width: 200px` renders 244px wide."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** content-box + padding + border doing arithmetic **Lesson.** The modern reset's `box-sizing: border-box` makes width mean the visible box."
+    },
+    {
+     "t": "h2",
+     "text": "Case 4 — An absolutely positioned badge lands in the browser's top corner instead of on its button."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** No positioned ancestor — the anchor is the page **Lesson.** `position: relative` on the intended parent makes it the anchor."
+    },
+    {
+     "t": "h2",
+     "text": "Case 5 — `z-index: 999` loses to a sibling with `z-index: 1`."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** A `transform` ancestor created a new stacking context **Lesson.** z-index ranks within contexts; add `isolation: isolate` where you want a local arena."
+    },
+    {
+     "t": "h2",
+     "text": "Case 6 — A flex row overflows: one item refuses to shrink, shoving others off-screen."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** Content minimum width (a long URL) inside a flex item **Lesson.** `min-width: 0` lets flex items shrink below content size; pair with `overflow-wrap`."
+    },
+    {
+     "t": "h2",
+     "text": "Case 7 — `justify-content: center` does nothing on a flex *item*."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** It is a container property — items ignore it **Lesson.** Containers steer with justify-*; items opt out with align-self, margin auto, or flex."
+    },
+    {
+     "t": "h2",
+     "text": "Case 8 — On a phone, the 100vh hero is taller than the screen; the CTA is cut off."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** 100vh ignores the retracting browser chrome **Lesson.** Use `min-height: 100dvh` (or svh for must-see content)."
+    },
+    {
+     "t": "h2",
+     "text": "Case 9 — Images load and the paragraph below jumps down mid-read."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** No reserved space — the browser reflows when the image lands **Lesson.** Explicit width/height (or aspect-ratio) reserves the box; CLS stays under budget."
+    },
+    {
+     "t": "h2",
+     "text": "Case 10 — The site is blank on GitHub Pages but perfect on localhost."
+    },
+    {
+     "t": "p",
+     "text": "**Suspect.** Absolute paths (`/css/style.css`) under a /repo/ subdirectory **Lesson.** Document-relative paths or a configured base; check the Network panel for 404s."
+    }
+   ]
+  },
+  {
+   "id": "worksheet",
+   "title": "Architecture Worksheet",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Fill this in for any page or project before styling it. Ten minutes here saves days later. (A completed example for SproutBox follows in the Answer Keys.)"
+    },
+    {
+     "t": "table",
+     "caption": "Worksheet — complete for your project",
+     "headers": [
+      "Field",
+      "Your answer"
+     ],
+     "rows": [
+      [
+       "Project / page name",
+       "What are you building?"
+      ],
+      [
+       "Primary reader and their job",
+       "Who opens this page, and what must they accomplish in 10 seconds?"
+      ],
+      [
+       "Content inventory",
+       "List the content blocks (hero, features, reviews, pricing…). Content first, always."
+      ],
+      [
+       "Landmark map",
+       "Which landmark wraps each block? (header / nav / main / section / article / aside / footer)"
+      ],
+      [
+       "Component candidates",
+       "Which blocks repeat? Name each BEM block (card, navbar, media, btn…)."
+      ],
+      [
+       "Layout plan",
+       "Which tool per region? Grid for the page map; flexbox inside components; container queries for adaptive cards."
+      ],
+      [
+       "Token deltas",
+       "Any new colors / spacing / type stops the design needs that tokens.css lacks?"
+      ],
+      [
+       "Breakpoint intent",
+       "What changes at 40 / 64 / 80rem? (columns, nav mode, type size)"
+      ],
+      [
+       "A11y musts",
+       "Focus order, alt text plan, contrast pairs, reduced-motion needs."
+      ],
+      [
+       "Verification plan",
+       "What proves it works? (validator, device sweep, Lighthouse target, keyboard pass)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rubric",
+   "title": "Self-Assessment Rubric",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Score each dimension 1–4 after every lab. 1 = needs help to finish, 2 = finished with references open, 3 = finished from memory, 4 = could teach it. Be honest; the trend matters more than the number."
+    },
+    {
+     "t": "table",
+     "caption": "Rubric dimensions — score 1 to 4",
+     "headers": [
+      "Dimension",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "rows": [
+      [
+       "Semantics & structure",
+       "Div soup, headings out of order",
+       "Correct landmarks with prompts",
+       "Chooses meaning unprompted, validator-clean",
+       "Explains choices in terms of reader impact"
+      ],
+      [
+       "Cascade control",
+       "Fights specificity, adds !important",
+       "Reads DevTools to resolve fights",
+       "Predicts winners before checking",
+       "Designs flat, layered stylesheets on purpose"
+      ],
+      [
+       "Box model & sizing",
+       "Fixed widths, overflow surprises",
+       "Uses border-box, understands collapse",
+       "Predicts rendered sizes; fluid + capped patterns",
+       "Teaches the collapse rules from memory"
+      ],
+      [
+       "Layout (flex/grid)",
+       "Copies recipes without understanding",
+       "Adapts recipes to new content",
+       "Builds all core patterns from memory",
+       "Chooses flex vs grid with stated reasoning"
+      ],
+      [
+       "Responsive",
+       "Fixed layout breaks on phones",
+       "Media queries work but desktop-first",
+       "Mobile-first, additive, fluid type",
+       "Container queries and zero-query patterns applied"
+      ],
+      [
+       "Tokens & theming",
+       "Hard-coded values everywhere",
+       "Some tokens, some stragglers",
+       "Token-only styling; dark mode works",
+       "Re-themes in minutes; documents the token API"
+      ],
+      [
+       "Accessibility",
+       "No focus styles, unlabeled inputs",
+       "Passes with a checklist in hand",
+       "Passes keyboard/SR/zoom unprompted",
+       "Designs a11y in before testing"
+      ],
+      [
+       "Performance & SEO",
+       "Unoptimized images, no metadata",
+       "Fixes what Lighthouse flags",
+       "Budgets met; head complete",
+       "Explains vitals and prevents regressions"
+      ],
+      [
+       "Shipping",
+       "No version control",
+       "Deploys with help",
+       "Push-to-deploy pipeline green",
+       "Owns the full production checklist"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "answer-keys",
+   "title": "Answer Keys — Complete Worked Solutions",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Every lab and clinic case, solved completely. Attempt each lab honestly before reading here — then compare, contrast, and steal technique (not just answers). Solutions use the book's conventions: modern reset, tokens, BEM, mobile-first."
+    },
+    {
+     "t": "h2",
+     "text": "Lab 01"
+    },
+    {
+     "t": "p",
+     "text": "The three gaps: (1) `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` must sit in the head; (2) `<link rel=\"stylesheet\" href=\"css/style.css\">` connects the styles; (3) `<html lang=\"en\">` declares the content language. Full solution:"
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "lab01/index.html — completed",
+     "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Hello, world — built by hand</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <main class=\"welcome\">\n    <h1>Hello, world.</h1>\n    <p>My first verified page.</p>\n  </main>\n</body>\n</html>"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab01/css/style.css — minimal professional start",
+     "code": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n* {\n  margin: 0;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  line-height: 1.5;\n  padding: 4rem 1.5rem;\n  background: #fdfbf7;\n  color: #1e2b28;\n}\n\n.welcome {\n  max-width: 40rem;\n  margin-inline: auto;\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 02"
+    },
+    {
+     "t": "p",
+     "text": "The essence is element choice: article inside main, header/footer landmarks, one h1 with three h2 children, figure for the image, time with datetime. Full skeleton:"
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "devbyte-blog/index.html — the structural answer (trimmed)",
+     "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>DevByte — CSS Custom Properties, explained with coffee</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <header>\n    <p class=\"brand\">DevByte</p>\n    <nav aria-label=\"Main\">\n      <ul>\n        <li><a href=\"index.html\" aria-current=\"page\">Posts</a></li>\n        <li><a href=\"about.html\">About</a></li>\n      </ul>\n    </nav>\n  </header>\n  <main>\n    <article>\n      <header>\n        <h1>CSS Custom Properties, explained with coffee</h1>\n        <p>By <a href=\"about.html\">Sean Wong</a>\n           on <time datetime=\"2026-03-14\">14 March 2026</time></p>\n      </header>\n      <section>\n        <h2>The two-scoops rule</h2>\n        <p>…</p>\n      </section>\n      <section>\n        <h2>Where I use them</h2>\n        <ul><li>Brand colors and spacing</li><li>Dark mode</li></ul>\n      </section>\n      <section>\n        <h2>What not to tokenize</h2>\n        <ol><li>One-off values</li><li>Truly local tweaks</li><li>Third-party overrides</li></ol>\n      </section>\n      <figure>\n        <img src=\"img/coffee.png\" alt=\"Two coffee cups of different sizes on a desk\"\n             width=\"640\" height=\"427\">\n        <figcaption>One brew, two serving sizes — like rem and px.</figcaption>\n      </figure>\n    </article>\n  </main>\n  <footer>\n    <p><small>© 2026 DevByte. Sample content for learning.</small></p>\n  </footer>\n</body>\n</html>"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 03"
+    },
+    {
+     "t": "p",
+     "text": "Round 1 answers: paragraphs = `p { color: … }`; headings = `h1, h2 { color: … }`; menu items = `.menu li { font-style: italic; }` (one class allowed for the container); first paragraph after h2 = `h2 + p { margin-block-start: 0; }`. Round 3: Rule A scores (1,1,0) — id + class; Rule B scores (1,1,2) — id + two classes + type… but wait: `main .gym p#leaderboard` = one id, one class, two types → **(1,1,2)** beats A's (1,1,0) because types break the tie. The professional fix: delete the redundant `p` (and `main`) from Rule B so both score (1,1,0) and source order decides — or better, give the element one class and style that. Solution CSS:"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab03 — the fixed round 3",
+     "code": "/* Both rules now score (1,1,0); later source order wins - B. */\n.gym #leaderboard { color: #ff6a3b; }\n.gym #leaderboard { color: #15857a; }   /* B: wins by source order */\n\n/* The professional version: one class, (0,1,0), no fight possible */\n.leaderboard { color: #15857a; }"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 04"
+    },
+    {
+     "t": "p",
+     "text": "The numbers. **Box A** (content-box): width sizes content only → 200 + 2×20 padding + 2×2 border = **244px rendered**. **Box B** (border-box): width is the visible box → **200px rendered**, content shrinks to 200 − 40 − 4 = 156px. **Box C** (border-box): rendered 200px, footprint = 200 + 2×30 margins = **260px outer**. Task 3: 320px card with 16px padding and 1px border → content box = 320 − 32 − 2 = **286px**, because under border-box the declared width includes padding and border, so the content layer gets what remains. Box D stretch: `min(100% − 3rem, 320px)` is fluid below 352px viewport (100% minus gutters) and pinned at 320px above it."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab04 — the spec card",
+     "code": ".spec-card {\n  box-sizing: border-box;   /* from the reset */\n  width: 320px;\n  padding: 16px;\n  border: 1px solid var(--color-line);\n  display: grid;\n  gap: 12px;\n}\n/* DevTools box diagram: content 286px, padding 16, border 1. */"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 05"
+    },
+    {
+     "t": "p",
+     "text": "**Task 1:** the badge's anchor was the page because no ancestor had a `position` — the fix is `position: relative` on `.inbox-link`. **Task 2:** the `transform: translateY(0)` on `.hero` created a stacking context; `.overlay`'s z-index 999 only competes inside its own context, so it lost. Fix: remove the transform, or give the overlay's parent `isolation: isolate` and rank locally — never chase with bigger numbers. **Task 3:** sticky header needs `position: sticky; top: 0`, opaque background, page-level z-index (10), and no `overflow: hidden` ancestor — which silently disables stickiness."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab05 — all three fixes",
+     "code": ".inbox-link {\n  position: relative;   /* fix 1: becomes the badge's anchor */\n}\n\n.hero { /* fix 2: transform removed - no more trapping context */ }\n\n.overlay {\n  isolation: isolate;   /* local arena for its own children */\n  z-index: 50;\n}\n\n.site-header {\n  position: sticky;     /* fix 3 */\n  top: 0;\n  z-index: 10;\n  background: #fdfbf7;\n  box-shadow: 0 1px 0 rgb(30 43 40 / 0.08);\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 06"
+    },
+    {
+     "t": "p",
+     "text": "**Bug 1:** the title's long URL cannot shrink below content width → add `min-width: 0` (plus `overflow-wrap: break-word`). **Bug 2:** `justify-content` on `.cta` does nothing because it applies to flex *containers*, not items; the item-side tools are `align-self`, `margin-inline-start: auto`, or making the parent `display: flex` if the CTA itself must center its content. Axis-swap sentence: *\"when axes swap, justify-content and align-items swap what they physically do.\"* Grid stretch verdict: flexbox when distributing a single row/column (especially unequal items); grid when both dimensions matter or when the wrap point should come from track sizing (`auto-fit` + `minmax`) instead of item basis."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab06 — the two fixes",
+     "code": ".toolbar .title {\n  flex: 1;\n  min-width: 0;              /* fix 1: allow shrink below content */\n  overflow-wrap: break-word;\n}\n\n.toolbar .cta {\n  flex: none;\n  display: flex;             /* fix 2: to center its own content,   */\n  align-items: center;       /* it must be a container first;       */\n  justify-content: center;   /* justify-content now has meaning.    */\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 07"
+    },
+    {
+     "t": "p",
+     "text": "The mobile re-route is one query and one new map; the DOM never changes. auto-fit column counts at a 1fr basis with 16rem minimums and 1.5rem gaps: 375px → 1, 768px → 2, 1024px → 3, 1440px → 5 (your exact counts may differ by a pixel if your rem differs — that is fine; record what you saw). auto-fill keeps empty tracks so a lonely card stays track-width; auto-fit collapses them so it stretches. Subgrid: `grid-row: span 3` + `grid-template-rows: subgrid` adopts the parent's rows so footers align."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab07 — mobile re-route + subgrid cards",
+     "code": "@media (max-width: 47.99rem) {\n  .page {\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"aside\"\n      \"footer\";\n    grid-template-columns: 1fr;\n  }\n}\n\n.dash {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));\n  gap: 1.5rem;\n}\n\n.dash .card {\n  display: grid;\n  grid-template-rows: subgrid;\n  grid-row: span 3;   /* title | body | footer */\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 08"
+    },
+    {
+     "t": "p",
+     "text": "The hero goes two-column at 64rem via grid areas — copy left, image right. srcset's `sizes` says the hero slot is full-width on small screens and 720px from 64rem up. Below-the-fold images get `loading=\"lazy\"`; the hero stays eager because LCP must not wait on a lazy image."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab08 — hero desktop enhancement",
+     "code": "@media (min-width: 64rem) {\n  .hero {\n    grid-template-areas: \"copy media\";\n    grid-template-columns: 1.1fr 1fr;\n    align-items: center;\n  }\n  .hero .copy  { grid-area: copy; }\n  .hero .media { grid-area: media; }\n}"
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "lab08 — hero image, responsive and stable",
+     "code": "<img\n  src=\"img/hero-800.webp\"\n  srcset=\"img/hero-400.webp 400w,\n          img/hero-800.webp 800w,\n          img/hero-1600.webp 1600w\"\n  sizes=\"(min-width: 64rem) 720px, 100vw\"\n  alt=\"Fresh meal boxes packed with seasonal vegetables\"\n  width=\"800\" height=\"533\"\n  decoding=\"async\">"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 09"
+    },
+    {
+     "t": "p",
+     "text": "The tokenized card (in the briefing) is the target state for every component. Dark mode re-declares the same token names; the manual toggle writes `data-theme` on `<html>` and JavaScript is one line: `document.documentElement.dataset.theme = next`. Contrast: in dark mode, `--color-ink` flips to near-white (hsl(40 20% 93%)) on a near-black paper — roughly 13:1, comfortably above 4.5:1; check the soft ink pair too (aim ≥ 4.5:1 for body). The reduced-motion collapse block from Chapter 11.4 goes into style.css verbatim."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "lab09 — dark tokens + manual override",
+     "code": "@media (prefers-color-scheme: dark) {\n  :root {\n    --color-paper: hsl(170 18% 8%);\n    --color-surface: hsl(170 16% 12%);\n    --color-line: hsl(170 12% 24%);\n    --color-ink: hsl(40 20% 93%);\n    --color-ink-soft: hsl(40 10% 70%);\n    --color-brand-500: hsl(171 60% 55%);\n    --shadow-2: 0 4px 16px hsl(0 0% 0% / 0.5);\n  }\n}\n\n:root[data-theme=\"dark\"] {\n  /* same seven declarations as the media query above */\n}"
+    },
+    {
+     "t": "h2",
+     "text": "Lab 10"
+    },
+    {
+     "t": "p",
+     "text": "There is no single 'solution file' — the deliverable is the audit log with evidence. The three usual performance fixes, in the order Lighthouse surfaces them: (1) images unoptimized → srcset + webp/avif + lazy below fold; (2) layout shift → width/height on images and `aspect-ratio` on embeds; (3) fonts → system stack or one preloaded woff2 with `font-display: swap`. The audit log is complete when every row has a number, a URL, or a screenshot — and when the workflow at Chapter 14.2 is green, the deep-link refresh works, and the production checklist is fully ticked. Sample evidence rows (invented, shown as format): `Lighthouse mobile: P 94 / A 100 / BP 96 / SEO 100 (after fixes; before was P 71 / CLS 0.31)`."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "code": ""
+    },
+    {
+     "t": "h2",
+     "text": "Clinic — the one-line cures"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case",
+      "The cure and the lesson"
+     ],
+     "rows": [
+      [
+       "1",
+       "Crossed-out rule lost specificity — match or lower it (read the tuple in DevTools)."
+      ],
+      [
+       "2",
+       "Margin collapse — one-directional margins or `gap` on a flex/grid parent."
+      ],
+      [
+       "3",
+       "244px is content-box arithmetic — apply `box-sizing: border-box` (the reset)."
+      ],
+      [
+       "4",
+       "No positioned ancestor — `position: relative` on the intended parent."
+      ],
+      [
+       "5",
+       "An ancestor transform created a context — `isolation: isolate` or remove the transform."
+      ],
+      [
+       "6",
+       "Content minimum blocks shrinking — `min-width: 0` on the item (+ `overflow-wrap`)."
+      ],
+      [
+       "7",
+       "justify-content is container-only — use align-self / margin auto / make it a container."
+      ],
+      [
+       "8",
+       "100vh exceeds the mobile visible area — use `min-height: 100dvh`."
+      ],
+      [
+       "9",
+       "Unreserved image space — explicit width/height (or aspect-ratio) to kill CLS."
+      ],
+      [
+       "10",
+       "Absolute asset paths under /repo/ — document-relative paths or configured base."
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Worksheet — the completed SproutBox example"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Completed example (SproutBox)"
+     ],
+     "rows": [
+      [
+       "Project / page name",
+       "SproutBox — marketing landing page (single page)"
+      ],
+      [
+       "Primary reader and their job",
+       "A busy professional skimming on a phone: decide in 10 seconds whether to start a meal plan"
+      ],
+      [
+       "Content inventory",
+       "Header+nav / hero / press strip / features (3) / steps (5) / reviews rail / pricing (3 plans) / CTA banner / footer"
+      ],
+      [
+       "Landmark map",
+       "header(nav) → main → section×5 (hero, features, steps, reviews+pricing, cta) → footer"
+      ],
+      [
+       "Component candidates",
+       "navbar, btn, card, badge, media, field, section, container"
+      ],
+      [
+       "Layout plan",
+       "Grid template-areas for page bands; flexbox navbar/media/actions; auto-fit+minmax gallery; container query on cards"
+      ],
+      [
+       "Token deltas",
+       "None — existing color/type/space scales cover it (that is the point)"
+      ],
+      [
+       "Breakpoint intent",
+       "40rem: features 2-col; 64rem: full nav, hero 2-col, features 3-col; 80rem: wider measure"
+      ],
+      [
+       "A11y musts",
+       "Skip link, focus-visible ring, alt text plan per image, 4.5:1 pairs both themes, reduced-motion collapse"
+      ],
+      [
+       "Verification plan",
+       "W3C validator, device sweep 375/768/1024/1440, Lighthouse mobile ≥90, keyboard + SR passes, deploy green"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Reading the rubric honestly"
+    },
+    {
+     "t": "p",
+     "text": "Use the rubric after each lab and log the date. A healthy trajectory over the ten labs: Semantics 2→4, Cascade 2→3, Box model 2→4, Layout 2→4, Responsive 1→4, Tokens 1→3, Accessibility 1→4, Performance 1→3, Shipping 1→4. Anything stuck at 1 for two consecutive labs is a signal to redo the matching main-book chapter — the rubric's job is routing you back to the right pages, not grading you."
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-ship.png",
+     "caption": "Ten labs later: the pipeline is green, the URL is live, the next build is easier.",
+     "width": 430
+    }
+   ]
+  }
+ ]
+}

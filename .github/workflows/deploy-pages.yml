@@ -1,0 +1,82 @@
+# GitHub Pages deployment — works for BOTH repository layouts:
+#   1. The whole monorepo is pushed (website lives at ./website), or
+#   2. Only the website/ folder contents are pushed as the repo root.
+# The "Detect website directory" step picks the working directory automatically.
+
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a new push cancels a stale build.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # REQUIRED base-path injection (non-negotiable per the deployment contract):
+  # the site is served at https://<user>.github.io/<repo-name>/, so assets and
+  # the router must resolve under that sub-path. vite.config.ts reads VITE_BASE;
+  # the router uses import.meta.env.BASE_URL.
+  VITE_BASE: /${{ github.event.repository.name }}/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect website directory (monorepo vs website-only)
+        id: workdir
+        run: |
+          if [ -f "website/package.json" ]; then
+            echo "dir=website" >> "$GITHUB_OUTPUT"
+          elif [ -f "package.json" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::No website found: expected website/package.json (monorepo) or package.json (repo root)."
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ steps.workdir.outputs.dir == 'website' && 'website/package-lock.json' || 'package-lock.json' }}
+
+      - name: Install dependencies (npm ci — deterministic, uses the lockfile)
+        run: npm ci
+        working-directory: ${{ steps.workdir.outputs.dir }}
+
+      - name: Build (base path injected via VITE_BASE)
+        run: npm run build
+        working-directory: ${{ steps.workdir.outputs.dir }}
+
+      - name: SPA fallback (copy index.html → 404.html)
+        run: cp dist/index.html dist/404.html
+        working-directory: ${{ steps.workdir.outputs.dir }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.workdir.outputs.dir }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

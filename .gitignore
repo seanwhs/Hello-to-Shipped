@@ -1,0 +1,17 @@
+# Node / builds
+node_modules/
+dist/
+*.local
+.npm-cache/
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example

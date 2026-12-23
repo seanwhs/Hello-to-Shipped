@@ -1,0 +1,2264 @@
+{
+ "id": "main-book",
+ "title": "From Hello to Shipped — Modern HTML & CSS from First Principles to Production",
+ "subtitle": "The complete main book: from your first page to a deployed, production-grade website.",
+ "kind": "main",
+ "author": "Sean Wong",
+ "edition": "Draft Edition",
+ "front": [
+  {
+   "title": "About the Author",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Sean Wong** is an Enterprise Architect, AI-Native Full-Stack Developer, and ACTA-certified Technical Trainer based in Singapore. He works at the intersection of agentic AI engineering and cybersecurity operations, designing secure, AI-augmented systems for high-stakes environments. Through training in Singapore and regulated industries, he helps engineers and technical leaders move from experimental AI pilots to resilient production systems."
+    },
+    {
+     "t": "p",
+     "text": "Sean has spent years teaching front-end fundamentals to complete beginners and to senior engineers who discovered that nobody had ever actually explained the box model to them. His training philosophy is the one this book follows: nothing useful is hidden behind jargon, every claim is demonstrated with runnable code, and every chapter ends with something you can verify with your own eyes before you move on."
+    },
+    {
+     "t": "p",
+     "text": "When he is not designing systems or teaching, Sean writes about the craft of shipping dependable software, mentors career-switchers into their first engineering roles, and maintains the SproutBox project you will build in this book. He can usually be found explaining to anyone who will listen why `margin: auto` is doing something completely different from what they think."
+    }
+   ]
+  },
+  {
+   "title": "How to Read This Book",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This book is a complete path from an empty folder to a deployed, professional, responsive website. It is written for smart, curious people who have never built a web page — and for people who have copied CSS for years without ever feeling in control of it. Nothing is assumed beyond basic computer literacy."
+    },
+    {
+     "t": "h2",
+     "text": "The four questions every chapter answers"
+    },
+    {
+     "t": "p",
+     "text": "Every major concept in this book is framed around the same four questions, and you will see them as a boxed panel at the start of each topic:"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "**What** is it — a plain-language definition, with jargon expanded the first time it appears.",
+      "**Why** it matters — the problem it solves and what breaks without it.",
+      "**When** to use it (and when not to) — the honest trade-offs, not the marketing.",
+      "**How** it works in practice — step-by-step, with complete code you can type and run."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "The running projects"
+    },
+    {
+     "t": "p",
+     "text": "The book follows one storyline with several small projects that grow as your skills do: `hello-world` (your first page), `devbyte-blog` (a content site that exercises HTML and typography), `layout-lab` (a sandbox of layout patterns), `sprout-ui` (a reusable component kit), and finally **SproutBox**, a complete meal-delivery landing page that you design, build, polish, and deploy to a public URL in the final chapters."
+    },
+    {
+     "t": "h2",
+     "text": "Conventions used in this book"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "`Monospace text` is code, a file name, or something you literally type.",
+      "Shaded panels marked **Tip**, **Warning**, or **Note** call out the things that most often trip readers up.",
+      "Every chapter ends with a **Key Concepts** box — if you can explain those bullets out loud, you are ready for the next chapter.",
+      "Sample data (usernames, menus, reviews) is realistic but invented; it is clearly marked as sample data and safe to reuse in your own projects."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Read the chapters in order the first time. After that, the book is designed for browsing: the table of contents, the Key Concepts boxes, and the appendices work as a reference you will keep reaching for long after the first read."
+    }
+   ]
+  },
+  {
+   "title": "Introduction: Why HTML and CSS Are Worth Doing Properly",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You already use the web every day. This book teaches you to *make* the web — and to make it the way professionals do: semantic, accessible, responsive, maintainable, and shipped to a real URL."
+    },
+    {
+     "t": "p",
+     "text": "HTML (HyperText Markup Language) and CSS (Cascading Style Sheets) are the two languages every website is built from. HTML describes the meaning of content: this is a heading, this is a link, this is a form field. CSS describes appearance: headings look like this, buttons behave like that, the layout reflows on a phone. Frameworks come and go, but these two languages underlie everything — a React component ultimately renders HTML, styled by CSS. Learning them properly is the single highest-leverage investment in a web career."
+    },
+    {
+     "t": "p",
+     "text": "The approach in this book is deliberately different from a syntax tour. We start from first principles — what a browser actually does when you press Enter — and build up to production concerns like accessibility audits, performance budgets, and deployment pipelines. Along the way you will build real projects, verify every step in the browser, and learn to *debug* the way professionals do, with the developer tools open and a hypothesis to test."
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "**If you have never written a line of code**, start at Chapter 1 and read in order. Nothing is skipped and nothing is assumed.",
+      "**If you have dabbled before**, the early chapters will fill the gaps your self-teaching left behind — most experienced tinkerers learn something in Chapters 4 through 6 that permanently improves their CSS.",
+      "**If you lead technical teams**, Chapters 10 through 14 give you the vocabulary to review front-end work with confidence: architecture, tokens, motion, accessibility, and deployment."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "By the last page you will have a portfolio-grade website live on the public internet, and — more importantly — a mental model of the browser that lets you predict what CSS will do before you write it. That model is what separates people who *use* CSS from people who *command* it."
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "ch01",
+   "n": 1,
+   "part": "Part I — Foundations",
+   "title": "How the Web Actually Works",
+   "kicker": "Before you write a single tag, understand the machine you are building for: what happens between pressing Enter and seeing pixels.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — A worldwide system of documents (web pages) exchanged between browsers and servers using a protocol called HTTP.",
+      "**Why** — Everything you build is delivered by this system. When you understand it, mysterious failures (blank pages, broken styles, stale files) become diagnosable instead of magical.",
+      "**When** — Always. This is the foundation every later chapter stands on.",
+      "**How** — Browsers download plain text files (HTML, CSS, images), build internal trees from them, and paint pixels locally on your machine."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.1 The web in one paragraph"
+    },
+    {
+     "t": "p",
+     "text": "The **World Wide Web** is a collection of documents that live on computers called **servers**, and programs called **browsers** (Chrome, Firefox, Safari, Edge) that fetch those documents and turn them into the pages you see. The conversation between a browser and a server follows a rule set called **HTTP** — HyperText Transfer Protocol. HTTP is simply a convention for asking politely: *\"GET me /menu.html\"* — and answering in kind: *\"200 OK, here it is.\"* That is the whole relationship. Everything else in this book is about what the browser does with the files once it has them."
+    },
+    {
+     "t": "p",
+     "text": "Three pieces of vocabulary will carry you through the entire book. A **client** is the program that asks (your browser). A **server** is the computer that answers (a machine in a data center, or — during development — your own laptop). A **URL** (Uniform Resource Locator) is the address of a resource, such as `https://sproutbox.example/menu.html`. Read a URL in parts: the **scheme** (`https://` — use encryption), the **host** (`sproutbox.example` — which server), and the **path** (`/menu.html` — which file on that server)."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/web-lifecycle.png",
+     "caption": "Figure 1.1 — The life of one request: from Enter to pixels.",
+     "width": 480
+    },
+    {
+     "t": "h2",
+     "text": "1.2 The journey of one request, step by step"
+    },
+    {
+     "t": "p",
+     "text": "Follow one press of the Enter key through the machine. First, the browser needs a numerical address: computers route traffic by **IP address** (like `203.0.113.42`), not by name, so the browser asks a **DNS resolver** — the internet's phone book — to translate `sproutbox.example` into numbers. The answer is cached (remembered) for next time. Second, the browser opens a connection to that address and sends an **HTTP request**: method, path, and a small envelope of metadata called **headers**. Third, the server replies with a **status code** and the resource. You will quickly memorize the useful statuses: `200` means success, `301`/`302` mean *\"moved, look here instead\"*, `404` means *\"no such file\"*, `500` means *\"the server tripped over itself\"*."
+    },
+    {
+     "t": "p",
+     "text": "Fourth — and this surprises most beginners — the response for a page is usually just the HTML, which references *more* files. The browser reads the HTML top to bottom, and every time it meets `<link rel=\"stylesheet\">`, `<img>`, or `<script>`, it fires more requests for those assets. A \"simple\" page is often dozens of round trips. Finally, once the HTML and CSS are in hand, the browser renders: it builds the page locally and paints it to your screen. The server never runs your CSS; your laptop does all the layout work."
+    },
+    {
+     "t": "h2",
+     "text": "1.3 What a browser does with your files"
+    },
+    {
+     "t": "p",
+     "text": "Rendering has a pipeline, and knowing it turns CSS from guesswork into engineering. The browser **parses** your HTML — reads it and builds the **DOM** (Document Object Model), a live tree of nodes where every element is a branch. It parses your CSS into the **CSSOM** (CSS Object Model), a tree of style rules. It joins them into a **render tree** of the nodes that will actually be visible, then performs **layout** — calculating the exact position and size of every box — and finally **paints** pixels to the screen."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/render-pipeline.png",
+     "caption": "Figure 1.2 — DOM plus CSSOM becomes the render tree; layout computes geometry; paint draws it.",
+     "width": 480
+    },
+    {
+     "t": "p",
+     "text": "Two practical consequences follow, and they explain mysteries you would otherwise meet in Chapter 5 onward. First, **layout is triggered by size**: when you change a width, padding, or font size, the browser may re-run layout for large parts of the page — which is why sensible sizing discipline is also a performance strategy. Second, **the DOM is live**: the browser can be asked about it, and you can change it. That is what your browser's developer tools are for, and it is time you met them."
+    },
+    {
+     "t": "h2",
+     "text": "1.4 Meet your microscope: DevTools"
+    },
+    {
+     "t": "p",
+     "text": "Every browser ships **developer tools** (DevTools), usually opened with F12 or right-click → *Inspect*. Three panels matter in this book. The **Elements** panel shows the live DOM tree and the CSS rules currently applied to the selected node — crossed-out rules lost the cascade, which makes it the single best cascade-debugging instrument ever created. The **Network** panel logs every request: status code, size, timing. A blank page or missing image is ten seconds from solved once you can read it. The **Console** shows errors and lets you poke the page with JavaScript; we barely use JavaScript in this book, but even then the console is where the browser tells you exactly what broke."
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Habit to build this week",
+     "body": "Open DevTools on any website you admire, select the Elements panel, and read. You cannot break anything you see there — it is a local, disposable copy. Curiosity in DevTools is free and compounds faster than any tutorial."
+    },
+    {
+     "t": "h2",
+     "text": "1.5 Where HTML, CSS, and JavaScript sit"
+    },
+    {
+     "t": "p",
+     "text": "A useful team metaphor: HTML is the **skeleton** — structure and meaning; CSS is the **clothing** — presentation and mood; JavaScript is the **muscles** — behavior and change over time. This book covers the first two deeply, and uses JavaScript only where a professional would genuinely need it (and where CSS cannot do the job). Modern CSS has quietly absorbed whole categories of work that once needed JavaScript — sticky navigation, dropdown menus, dark mode, tabbed interfaces — and you will learn the CSS-native way first."
+    },
+    {
+     "t": "callout",
+     "variant": "note",
+     "title": "HTTPS, and why everything in this book uses it",
+     "body": "HTTPS is HTTP wrapped in encryption (the padlock in the address bar). It protects readers from anyone eavesdropping on the connection and is a hard requirement for modern features, sensible ranking signals, and user trust. Every deployment target in this book serves pages over HTTPS by default, and you should treat any http:// link you control as a bug."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "The web is browsers fetching text files from servers over HTTP and rendering them locally.",
+      "A URL has three parts: scheme (https://), host (which server), path (which file).",
+      "DNS turns human names into IP addresses; status codes (200/301/404/500) describe the server's answer.",
+      "The browser builds a DOM from HTML and a CSSOM from CSS, joins them into a render tree, then runs layout and paint.",
+      "DevTools (Elements, Network, Console) let you inspect the live DOM and diagnose any page — including ones you did not build.",
+      "HTML = structure, CSS = presentation, JavaScript = behavior. Modern CSS handles far more behavior than people expect."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "n": 2,
+   "part": "Part I — Foundations",
+   "title": "Setting Up Your Workshop",
+   "kicker": "A professional workspace in fifteen minutes: editor, browsers, live reloading, and a project layout that scales to the capstone.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — A small set of free tools: a code editor (VS Code), two browsers, a local server with live reload, and a clean project folder structure.",
+      "**Why** — Craft is impossible without an environment that gives fast feedback. You need a loop of *edit → save → see result* measured in seconds, plus tools that catch mistakes before your readers do.",
+      "**When** — Now, once, forever. This workshop carries you to the final chapter.",
+      "**How** — Install VS Code + the Live Server extension; build the `hello-world` project with an organized folder tree; verify in Chrome and Firefox with DevTools."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.1 The tools (all free)"
+    },
+    {
+     "t": "p",
+     "text": "**Editor: Visual Studio Code.** It is free, runs everywhere, and its ecosystem has made it the de facto standard. Two settings make your code professional from day one: turn on **Format On Save** for HTML and CSS, and set the default line ending to LF. One extension is mandatory for this book: **Live Server** (by Ritwick Dey). It starts a tiny local web server and reloads your browser every time you save — the feedback loop that makes learning CSS pleasant instead of maddening."
+    },
+    {
+     "t": "p",
+     "text": "**Browsers: two, at least.** Do your daily work in one (Chrome or Firefox), and keep a second one for checking that nothing silly broke. Browsers differ slightly in defaults and in the very newest CSS features; the habit of a five-second cross-check catches almost every surprise. You will also use each browser's DevTools constantly, so learn their keyboard shortcuts once: `F12` opens the panel, `Ctrl/Cmd+Shift+C` is the element inspector, `Ctrl/Cmd+Shift+M` toggles the device toolbar for responsive testing."
+    },
+    {
+     "t": "callout",
+     "variant": "warn",
+     "title": "Why double-clicking the file is the wrong habit",
+     "body": "Opening `index.html` directly from the file system (a `file://` URL) works for one trivial page and then quietly betrays you: some browser features are restricted for local files, paths resolve differently, and there is no server to answer requests. Always go through a local server — Live Server gives you a `http://127.0.0.1:5500` address that behaves like the real web."
+    },
+    {
+     "t": "h2",
+     "text": "2.2 A folder structure that scales"
+    },
+    {
+     "t": "p",
+     "text": "Every project in this book uses the same professional layout. Consistency is not bureaucracy — it means that in Chapter 14, when you connect a deployment pipeline, nothing about the folder structure surprises you."
+    },
+    {
+     "t": "code",
+     "lang": "text",
+     "title": "The project layout we use for every build",
+     "code": "hello-world/\n├── index.html        ← the one page every site starts with\n├── css/\n│   └── style.css     ← all styles for this project\n├── js/\n│   └── script.js     ← (later chapters) behavior\n├── img/              ← images live here, referenced as img/…\n└── favicon.svg       ← the little browser-tab icon"
+    },
+    {
+     "t": "p",
+     "text": "Lowercase file names, hyphens instead of spaces, no accented characters. `my page final v2.html` works on your laptop and then breaks on a server; `my-page.html` never does. Web paths are **case-sensitive** on most servers, so treat `Style.css` and `style.css` as different files — because to the server, they are."
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Your first page, typed properly"
+    },
+    {
+     "t": "p",
+     "text": "Create the folder, add the files, and type this by hand rather than pasting. Muscle memory of the skeleton is worth ten minutes of typing."
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "hello-world/index.html",
+     "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Hello, world — built by hand</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <main class=\"welcome\">\n    <h1>Hello, world.</h1>\n    <p>This page was written by me, from scratch, and served by a real web server.</p>\n    <p class=\"note\">Saved at <time>lunchtime</time>, verified in two browsers.</p>\n  </main>\n</body>\n</html>"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "hello-world/css/style.css",
+     "code": "/* One rule to prove the stylesheet is connected. */\nbody {\n  font-family: system-ui, sans-serif;\n  margin: 0;\n  padding: 4rem 1.5rem;\n  background: #fdfbf7;\n  color: #1e2b28;\n}\n\n.welcome {\n  max-width: 40rem;\n  margin-inline: auto;\n}\n\n.note {\n  color: #15857a;\n}"
+    },
+    {
+     "t": "p",
+     "text": "Start Live Server (right-click `index.html` → *Open with Live Server*), and the page appears at `http://127.0.0.1:5500`. Change the heading text, save, and watch the browser update without a single click on refresh. That loop — typed change, instant result — is the entire learning engine of this book."
+    },
+    {
+     "t": "h2",
+     "text": "2.4 Verify like an engineer"
+    },
+    {
+     "t": "p",
+     "text": "Beginners test by vibes; professionals test by checklist. Run this four-point verification on every page you build in this book — it takes under a minute and it is exactly the habit that separates *\"it looks fine on my laptop\"* from shipping."
+    },
+    {
+     "t": "table",
+     "caption": "Table 2.1 — The standing verification checklist",
+     "headers": [
+      "Check",
+      "How",
+      "Pass condition"
+     ],
+     "rows": [
+      [
+       "Console clean",
+       "DevTools → Console",
+       "No red errors"
+      ],
+      [
+       "Styles connected",
+       "Elements panel → inspect any styled element",
+       "Rules from style.css visible, nothing crossed out unexpectedly"
+      ],
+      [
+       "Second browser",
+       "Open same URL in Firefox (or Edge/Safari)",
+       "No visible breakage"
+      ],
+      [
+       "Tiny screen",
+       "DevTools → device toolbar → 375px",
+       "Nothing overflows horizontally; text readable"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "The zoom test",
+     "body": "Before finishing any session, zoom to 200% (Ctrl/Cmd and +) and check the page still reads sensibly. It is the fastest proxy for low-vision users and it exposes fixed pixel widths instantly — both themes this book returns to in Chapters 9 and 13."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "VS Code + Format On Save + Live Server is the minimum professional setup for this book.",
+      "Always serve pages over http://127.0.0.1 with a local server, never file://.",
+      "Use the folder layout index.html / css/ / js/ / img/ in every project — it carries you to deployment unchanged.",
+      "File names are lowercase-with-hyphens; web paths are case-sensitive.",
+      "Run the four-point verification (console, styles, second browser, 375px) on every page."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "n": 3,
+   "part": "Part I — Foundations",
+   "title": "HTML: The Skeleton of Every Page",
+   "kicker": "Elements, attributes, semantics, and the document outline — writing HTML that machines and humans both understand.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — HTML is the markup language that describes the *meaning* of content: headings, paragraphs, links, lists, forms, images.",
+      "**Why** — Browsers, screen readers, and search engines all read your HTML to decide what your page *is*. Good markup is free accessibility and free SEO.",
+      "**When** — HTML describes structure and meaning; the moment you are deciding how something *looks*, that is CSS's job (Chapter 4 onward).",
+      "**How** — Elements wrap content: `<h1>…</h1>`. Attributes configure them: `<a href=\"…\">`. Choose the element that matches the meaning, not the default appearance."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.1 The anatomy of an element"
+    },
+    {
+     "t": "p",
+     "text": "An element is a **start tag**, content, and (usually) an **end tag**: `<p>SproutBox delivers plant-powered meals.</p>`. The tag name (`p`) is lowercase. Some elements — `<img>`, `<br>`, `<meta>` — are **void elements** with no content and no end tag. **Attributes** live inside the start tag as `name=\"value\"` pairs; `id` gives an element a unique name, `class` puts it in named groups (you will use `class` constantly in CSS), and element-specific attributes like `href` on links or `src` on images configure behavior."
+    },
+    {
+     "t": "p",
+     "text": "Elements **nest**, and nesting has one rule: close tags in reverse order of opening, like matryoshka dolls. `<section><h2>Menu</h2></section>` is correct; `<section><h2>Menu</section></h2>` is malformed — browsers will *recover* from that mistake in surprising ways, which is exactly why you should never let them. Format your code with two-space indentation per nesting level; when indentation stops matching the tags, the structure is wrong."
+    },
+    {
+     "t": "callout",
+     "variant": "trap",
+     "title": "The two HTML practices that keep you out of trouble",
+     "body": "1) Indent faithfully — misaligned markup is where broken nesting hides. 2) Run the official W3C validator (validator.w3.org) on every finished page — it is a spell-checker for markup and catches unclosed tags, invalid attributes, and stray characters in seconds."
+    },
+    {
+     "t": "h2",
+     "text": "3.2 The document skeleton, line by line"
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "Every page you write starts like this",
+     "code": "<!DOCTYPE html>              <!-- \"this is modern HTML\" - activates standards mode -->\n<html lang=\"en\">              <!-- lang: which language the content is written in -->\n<head>                        <!-- metadata: things readers don't see directly -->\n  <meta charset=\"UTF-8\">      <!-- character encoding: handles every language's symbols -->\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n                              <!-- lets CSS control mobile layout (Chapter 9) -->\n  <title>DevByte — a developer's notebook</title>\n                              <!-- browser tab, bookmark, and SEO headline -->\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>                        <!-- everything visible lives here -->\n</body>\n</html>"
+    },
+    {
+     "t": "p",
+     "text": "Three lines do disproportionate work. `<title>` is what search engines show as the blue link and what screen readers announce first — never leave it \"Untitled\". `lang` tells assistive technology how to pronounce your text and helps translation tools. The viewport `meta` is what makes responsive CSS *possible* on phones: without it, mobile browsers pretend your page is 980 pixels wide and zoom out, ignoring your layout entirely."
+    },
+    {
+     "t": "h2",
+     "text": "3.3 Text content: the daily elements"
+    },
+    {
+     "t": "table",
+     "caption": "Table 3.1 — The text elements you will use daily",
+     "headers": [
+      "Element",
+      "Meaning",
+      "Use it for"
+     ],
+     "rows": [
+      [
+       "h1–h6",
+       "Headings by level",
+       "One h1 per page; do not skip levels"
+      ],
+      [
+       "p",
+       "Paragraph",
+       "All ordinary prose"
+      ],
+      [
+       "a",
+       "Hyperlink (href)",
+       "Everything clickable that navigates"
+      ],
+      [
+       "ul / ol / li",
+       "Unordered / ordered lists",
+       "Any list of things; menus are lists too"
+      ],
+      [
+       "strong / em",
+       "Importance / emphasis",
+       "Not bold-and-italic — meaning"
+      ],
+      [
+       "blockquote",
+       "A quoted block",
+       "Quotes with an optional cite"
+      ],
+      [
+       "code / pre",
+       "Code inline / preformatted block",
+       "Snippets and terminal output"
+      ],
+      [
+       "time",
+       "Dates and times (datetime)",
+       "Timestamps machines can parse"
+      ],
+      [
+       "br / hr",
+       "Line break / thematic break",
+       "Use sparingly — prefer paragraphs and sections"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The heading hierarchy deserves one paragraph of respect. Screen-reader users navigate long pages by jumping between headings the way you would skim a report; a page with `h1 → h3 → h2` reads like a book with torn-out chapters. Keep one `h1` per page, descend one level at a time, and never choose a heading tag because you like its font size — size is CSS's business."
+    },
+    {
+     "t": "h2",
+     "text": "3.4 Landmarks: the elements that give a page its shape"
+    },
+    {
+     "t": "p",
+     "text": "A professional page is not a pile of `<div>`s (a div is a *meaningless* box — use it only when no meaningful element fits). Semantic landmarks announce their purpose to browsers and assistive technology: `<header>` (introductory content and navigation), `<nav>` (major navigation), `<main>` (the one unique content area per page), `<section>` (a thematic group, usually with its own heading), `<article>` (self-contained content that would make sense syndicated alone), `<aside>` (tangential content), and `<footer>` (closing matter: contacts, copyright, links)."
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "The landmark skeleton of devbyte-blog/index.html",
+     "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>DevByte — a developer's notebook</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <header class=\"site-header\">\n    <p class=\"brand\">DevByte</p>\n    <nav aria-label=\"Main\">\n      <ul>\n        <li><a href=\"index.html\" aria-current=\"page\">Posts</a></li>\n        <li><a href=\"about.html\">About</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main id=\"content\">\n    <article class=\"post\">\n      <header>\n        <h1>CSS Custom Properties, explained with coffee</h1>\n        <p class=\"meta\">\n          By <a href=\"about.html\">Sean Wong</a>\n          on <time datetime=\"2026-03-14\">14 March 2026</time>\n        </p>\n      </header>\n      <p>Custom properties are variables for your stylesheet…</p>\n      <h2>The two-scoops rule</h2>\n      <p>Every token you define twice should be a variable once…</p>\n      <figure>\n        <img src=\"img/coffee.png\" alt=\"Two coffee cups of different sizes on a desk\" width=\"640\" height=\"427\">\n        <figcaption>One brew, two serving sizes — like rem and px.</figcaption>\n      </figure>\n      <h2>Where I use them</h2>\n      <ul>\n        <li>Brand colors and spacing</li>\n        <li>Dark mode switching</li>\n      </ul>\n    </article>\n  </main>\n\n  <footer class=\"site-footer\">\n    <p><small>© 2026 DevByte. Sample content for learning.</small></p>\n  </footer>\n</body>\n</html>"
+    },
+    {
+     "t": "p",
+     "text": "This one listing demonstrates half a chapter's worth of practice, so let us point at the sharp edges. `aria-label=\"Main\"` names the navigation (you may have two navs — one in the header, one in the footer). `aria-current=\"page\"` tells assistive tech which item is the current page. `datetime` gives `<time>` a machine-readable value. The `<img>` has a real `alt` describing the picture (a screen reader will read it aloud; if the image fails, this text stands in), plus explicit `width`/`height` so the browser can reserve space and prevent layout shift — a performance topic you will meet properly in Chapter 13. The `<figure>`/`<figcaption>` pair binds an image to its caption."
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Alt text that actually helps",
+     "body": "Describe the *information the image delivers*, not the image. Bad: \"image of coffee\". Good: \"Two coffee cups of different sizes on a desk\". If the image is purely decorative, use an empty alt (alt=\"\") so screen readers skip it entirely — that is a feature, not laziness."
+    },
+    {
+     "t": "h2",
+     "text": "3.5 Links, the web's actual superpower"
+    },
+    {
+     "t": "p",
+     "text": "Links deserve their own section because they are the web. `href` takes a **URL**: `https://…` for other sites, `menu.html` for files in the same folder, `css/style.css` with slashes for subfolders, `../about.html` with dots to climb up a level, and `#content` to jump to the element with `id=\"content\"` on this page. Write link text that makes sense out of context — screen readers offer a list of *all links on the page* as a navigation shortcut, so a page full of \"click here\" is a page of noise. Good default: the destination's name — \"About DevByte\", \"Pricing plans\"."
+    },
+    {
+     "t": "h2",
+     "text": "3.6 Forms and tables, responsibly"
+    },
+    {
+     "t": "p",
+     "text": "**Tables** are for tabular *data* — never for layout (Grid and Flexbox did that job years ago; Chapter 7–8). A data table needs a `<caption>` describing its contents, `<th scope=\"col\">` or `scope=\"row\"` on header cells so screen readers can announce which cell belongs to which column, and `<thead>`/`<tbody>` for structure. **Forms** are how users talk back to your site, and every input needs a visible `<label>` connected by matching `for`/`id` — clicking the label must focus the field, and screen readers must announce it. Group related controls in `<fieldset>` with a `<legend>`; give every field the most helpful `type` (`email`, `number`, `date`) so phones show the right keyboard and browsers validate for free."
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "A small form done right (devbyte-blog/newsletter.html)",
+     "code": "<form action=\"/subscribe\" method=\"post\">\n  <fieldset>\n    <legend>Join the newsletter</legend>\n    <p>\n      <label for=\"email\">Email address</label>\n      <input type=\"email\" id=\"email\" name=\"email\" required\n             autocomplete=\"email\" placeholder=\"you@example.com\">\n    </p>\n    <p>\n      <label for=\"frequency\">How often?</label>\n      <select id=\"frequency\" name=\"frequency\">\n        <option value=\"weekly\">Weekly digest</option>\n        <option value=\"monthly\">Monthly deep-dive</option>\n      </select>\n    </p>\n  </fieldset>\n  <button type=\"submit\">Subscribe</button>\n</form>"
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "An element = start tag + content + end tag; attributes configure it; void elements have no end tag.",
+      "Choose elements by meaning, not default looks: landmarks (header, nav, main, section, article, aside, footer) over anonymous divs.",
+      "One h1 per page; never skip heading levels; never pick a tag for its font size.",
+      "Every img needs meaningful alt text (or alt=\"\" if purely decorative) and explicit width/height.",
+      "Every form control needs a visible, connected label; every data table needs caption and scoped th cells.",
+      "Validate finished markup at validator.w3.org — malformed nesting causes silent, surprising recovery."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "n": 4,
+   "part": "Part II — The Language of Style",
+   "title": "CSS Foundations: Selectors, the Cascade and Specificity",
+   "kicker": "How styles attach to elements, who wins when rules compete, and why your rule is being ignored (it is specificity, almost every time).",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — CSS is the rule language that styles documents: a **selector** chooses elements; a **declaration block** sets properties.",
+      "**Why** — Presentation lives separately from content, so one stylesheet restyles a thousand pages and HTML stays clean and semantic.",
+      "**When** — Always for looks. Use the *lowest-specificity selector that works*, or you will fight your own stylesheet later.",
+      "**How** — Rules are resolved by the **cascade**: origin and importance, then specificity, then source order. Inherited values flow down from parents."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Attaching CSS: three methods, one right answer"
+    },
+    {
+     "t": "p",
+     "text": "CSS reaches a page three ways. **Inline**, via a `style` attribute on one element — surgical, specific, and unrepeatable; reserve it for the rare exception. **Embedded**, in a `<style>` block inside the page — fine for tiny demos and critical above-the-fold styles, but unshared. **External**, a `.css` file attached with `<link rel=\"stylesheet\" href=\"css/style.css\">` — cached by the browser, shared by every page of your site, and the professional default. This book uses external stylesheets everywhere; the devbyte-blog stylesheet below will grow with you for three chapters."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "css/style.css — the rule, dissected",
+     "code": "/* selector        { property: value; }  <- declaration */\n.post h2 {\n  color: #15857a;      /* teal - brand color, chosen once, used often */\n  font-size: 1.5rem;   /* 1.5 × root font size - Chapter 4.5 explains why rem */\n  margin-top: 2rem;    /* space above every section heading */\n}"
+    },
+    {
+     "t": "h2",
+     "text": "4.2 The selector toolbox"
+    },
+    {
+     "t": "table",
+     "caption": "Table 4.1 — Selectors you will actually use",
+     "headers": [
+      "Selector",
+      "Matches",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Type",
+       "Every element of that kind",
+       "h2, p, ul"
+      ],
+      [
+       ".class",
+       "Elements with that class attribute",
+       ".card, .btn-primary"
+      ],
+      [
+       "#id",
+       "The one element with that id",
+       "#content"
+      ],
+      [
+       "A B (descendant)",
+       "B inside A at any depth",
+       ".post p"
+      ],
+      [
+       "A > B (child)",
+       "B that is a direct child of A",
+       ".nav > ul"
+      ],
+      [
+       "A + B (adjacent)",
+       "B immediately after A",
+       "h2 + p"
+      ],
+      [
+       ":hover / :focus",
+       "Interaction states",
+       "a:hover, button:focus-visible"
+      ],
+      [
+       ":first-child / :nth-child()",
+       "Position among siblings",
+       "li:nth-child(2n)"
+      ],
+      [
+       "[attr=\"value\"]",
+       "By attribute value",
+       "a[href^=\"https\"]"
+      ],
+      [
+       "*, :is(), :where()",
+       "Universals and grouping helpers",
+       ":is(h1, h2, h3)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Class selectors are the workhorse: `.card` says *\"anything marked as a card\"*, independent of which element carries it. Descendant selectors are convenient but a little dangerous — `.post p` styles *every* paragraph inside `.post`, including ones inside a card you drop in next month; prefer styling a class on the element itself when the component matters. `:is()` tidies groups: `:is(h1, h2, h3) { … }` is one rule instead of three, with the specificity of its *most specific* argument."
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Name classes for what things are, not where they are",
+     "body": "`img/blog/coffee.png` as a selector breaks the day you move the folder; `.post-image` does not. Location-based selectors couple CSS to file structure; name-based selectors describe the component. Chapter 12 turns this principle into a full naming convention (BEM)."
+    },
+    {
+     "t": "h2",
+     "text": "4.3 The cascade: how the browser resolves competition"
+    },
+    {
+     "t": "p",
+     "text": "When several rules target the same element, the browser does not flip a coin — it runs a three-step comparison called the **cascade**. Step one: **origin and importance** — declarations marked `!important` beat normal ones, and author styles beat the browser's built-in defaults (which is why your reset works). Step two: **specificity** — the more precisely a selector points at an element, the more weight it carries. Step three: **source order** — if the fight is a tie, the rule that appears *later* in the stylesheet wins."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/cascade.png",
+     "caption": "Figure 4.1 — The cascade ladder: importance beats origin beats specificity beats order.",
+     "width": 440
+    },
+    {
+     "t": "p",
+     "text": "Specificity is scored as a three-number tuple — **(ids, classes-and-pseudo-classes-and-attributes, types-and-pseudo-elements)**. `#nav` scores (1,0,0); `.card:hover` scores (0,2,0) — class plus pseudo-class; `ul li::before` scores (0,0,2). Compare left to right: the first bigger number wins, and a bigger number anywhere beats any quantity to its right. `(0,1,0)` beats `(0,0,99)`."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/specificity-scorecard.png",
+     "caption": "Figure 4.2 — Reading specificity: three digits, compared left to right.",
+     "width": 440
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "A specificity fight, resolved live in DevTools",
+     "code": "/* score (0,0,1) */\np { color: #1e2b28; }\n\n/* score (0,1,0) - wins: classes beat types */\n.note { color: #15857a; }\n\n/* score (0,2,0) - wins over both: two classes */\n.post .note { color: #b3541e; }\n\n/* score (1,0,0) - wins over everything above */\n#intro-note { color: #3e6b8e; }"
+    },
+    {
+     "t": "p",
+     "text": "In DevTools' Elements panel, the *Styles* pane lists every matching rule with losing declarations crossed out and each rule's specificity honoured top to bottom — it is the scoreboard. When your rule \"is ignored\", look at the crossed-out line, count the tuple, and either match or beat it. This debugging reflex is worth more than any list of memorized tricks."
+    },
+    {
+     "t": "callout",
+     "variant": "warn",
+     "title": "!important is a landlord of last resort",
+     "body": "`!important` does not raise your specificity — it *ends the conversation*, and the only reply is another !important with higher specificity. Real stylesheets have died this way. Reserve it for utility classes and for overriding third-party widgets you cannot edit; almost every \"I need !important\" moment is actually a specificity problem solved by removing a selector instead of adding one."
+    },
+    {
+     "t": "h2",
+     "text": "4.4 Inheritance and the two kinds of property"
+    },
+    {
+     "t": "p",
+     "text": "Some properties flow down the tree automatically — **inherited** properties like `color`, `font-family`, and `line-height` — which is why setting a font on `body` dresses the whole page. Others apply only to the element they target — **non-inherited** properties like `border`, `margin`, `padding`, and `background`. Two universal keywords resolve every dispute: `inherit` (take the parent's value even if the property is non-inherited) and `initial` (back to the built-in default). Set typography once on `body` and let inheritance do the wiring; that is the entire trick."
+    },
+    {
+     "t": "h2",
+     "text": "4.5 Units and colors: measuring the web"
+    },
+    {
+     "t": "p",
+     "text": "Choose units by what should drive the size. **px** is a fixed screen pixel — right for borders and hairline shadows, wrong for text (it refuses to respect reader zoom preferences). **rem** is relative to the root font size, so `2rem` scales when a user raises their base font size — the correct unit for font sizes, padding, and margins. **%** is relative to the parent box — the backbone of fluid widths. **vw/vh** are percentages of the viewport — for hero banners (with the `dvh` variant that fixes mobile browser chrome, Chapter 9). **em** is relative to the element's own font size — ideal for padding that should track text size inside a component."
+    },
+    {
+     "t": "p",
+     "text": "Colors have one everyday format and a few you should recognize. **Hex** (`#15857a`) is compact and universal — the default for a token file. **rgb()** and the modern `rgb(21 133 122 / 0.8)` syntax express the same thing with explicit alpha. **hsl()** — hue, saturation, lightness — is the one humans *think* in: \"same teal, 10% lighter\" is `hsl(171 72% 42%)` → `hsl(171 72% 52%)`, one number changed. Chapter 10 builds a design-token file where this pays off properly."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Units and colors working together",
+     "code": ":root {\n  --color-brand: #15857a;        /* hex: the token file's home turf */\n  --color-brand-soft: hsl(171 72% 92%);  /* same hue, very light: hover wash */\n}\n\n.page {\n  max-width: 64rem;              /* rem: scales with the reader's text size */\n  padding-inline: 1.5rem;\n  color: var(--color-brand);     /* preview of custom properties */\n}"
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Attach CSS externally with <link>; inline styles are exceptions, not habits.",
+      "Prefer class selectors naming what an element is; beware deeply coupled descendant selectors.",
+      "The cascade resolves competition by importance, then specificity, then source order.",
+      "Specificity is a 3-tuple (ids, classes, types) compared left to right; DevTools shows the scoreboard.",
+      "!important ends negotiation — avoid it; fix specificity by simplifying selectors instead.",
+      "Typography properties inherit; box properties do not. Set fonts once on body.",
+      "Use rem for text and spacing, px for hairlines, % and fr for fluid widths, hsl for thinking in color."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "n": 5,
+   "part": "Part II — The Language of Style",
+   "title": "The Box Model",
+   "kicker": "Every element is a four-layer box. Master content, padding, border, margin — plus box-sizing, collapsing margins, and sizing that behaves.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — The geometry model of CSS: every element renders as a box with four layers — content, padding, border, margin.",
+      "**Why** — Nearly every layout bug (mysterious gaps, overflowing cards, buttons that feel cramped) is a box-model misunderstanding. This is the physics of CSS.",
+      "**When** — Every single element, always. There is no CSS without it.",
+      "**How** — Layer by layer, with `box-sizing: border-box`, a modern reset, and DevTools' built-in box diagram as your ground truth."
+     ]
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-gift.png",
+     "caption": "The box model is gift wrapping: content, padding, border, and the airy margin nobody can paint.",
+     "width": 430
+    },
+    {
+     "t": "h2",
+     "text": "5.1 The four layers, from the inside out"
+    },
+    {
+     "t": "p",
+     "text": "**Content** is the element's payload — text, an image, child elements — sized by `width`/`height`. **Padding** is transparent space *inside* the element, between content and border; it inherits the element's background, so it reads as part of the component. **Border** is the visible edge — `border: 2px solid #15857a` sets width, style, and color in one line. **Margin** is transparent space *outside* the border, pushing neighbors away; it never takes the element's background, and it can even be negative."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/box-model.png",
+     "caption": "Figure 5.1 — The four layers, and what width actually measures under each box-sizing mode.",
+     "width": 470
+    },
+    {
+     "t": "p",
+     "text": "The practical differences matter more than the labels. Padding *adds to the clickable, hoverable area* of an element — the padding of a button is what makes it comfortable to press (Chapter 5.5 quantifies this). Margin adds space *between components*, which is where layout rhythm lives. Padding is inside the background paint; margin is outside everything. When a designer says \"the card feels cramped\", the answer is almost always padding; when they say \"the cards are stuck together\", it is margin."
+    },
+    {
+     "t": "h2",
+     "text": "5.2 box-sizing: the setting that ends arithmetic pain"
+    },
+    {
+     "t": "p",
+     "text": "By default (`box-sizing: content-box`), `width` sizes the *content layer only* — so `width: 200px` plus `padding: 20px` plus `border: 2px` renders a **244px-wide** box. Every measurement on your page secretly involves arithmetic, and layouts drift when someone edits padding. `box-sizing: border-box` makes `width` mean *the visible box* — content, padding, and border all inside 200px, and padding eats inward instead of growing outward. This single declaration removes a whole class of bugs; the modern reset below applies it to everything and is in every stylesheet this book produces."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "The modern reset — the first lines of every stylesheet",
+     "code": "/* The 2026 reset: predictable boxes, sane defaults, zero surprises. */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;   /* width now includes padding + border */\n}\n\n* {\n  margin: 0;                /* remove default margins; space is a decision, not an accident */\n}\n\nhtml {\n  -webkit-text-size-adjust: 100%;  /* stop iOS from inflating text on rotation */\n}\n\nbody {\n  min-height: 100dvh;       /* full mobile viewport (Chapter 9 covers dvh) */\n  line-height: 1.5;         /* readable default; Chapter 10 tunes it */\n  -webkit-font-smoothing: antialiased;\n}\n\nimg, picture, video, canvas, svg {\n  display: block;           /* no more inline-image baseline gaps */\n  max-width: 100%;          /* media can never overflow its container */\n}\n\ninput, button, textarea, select {\n  font: inherit;            /* form controls finally match the page font */\n}\n\np, h1, h2, h3, h4, h5, h6 {\n  overflow-wrap: break-word;/* long URLs wrap instead of shattering layout */\n}"
+    },
+    {
+     "t": "callout",
+     "variant": "note",
+     "title": "Why not normalize.css?",
+     "body": "Older projects ship a \"normalize\" stylesheet that keeps some browser defaults and smooths the rest. Both approaches are legitimate; this book prefers the minimal reset because you can read all of it, in ten lines, and know exactly what your starting point is. What matters is that you have *a* reset — unstyled defaults are the enemy of predictable design."
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Margin and padding in practice — and the collapse"
+    },
+    {
+     "t": "p",
+     "text": "Both properties take shorthand: one value applies to all four sides; two values are `vertical horizontal`; four are `top right bottom left` (clockwise, from the top). Physical longhands (`margin-top`) are joined by **logical** longhands — `margin-inline` (left+right in a horizontal writing mode), `margin-block`, `padding-inline`, `padding-block` — which stay correct for right-to-left languages. Reach for the logical versions by default; the physical ones remain for the rare asymmetric case."
+    },
+    {
+     "t": "p",
+     "text": "Now the famous trap: **margin collapse**. When two block-level elements stack vertically and the bottom margin of the first touches the top margin of the second, the browser renders *one* gap — the larger of the two — not their sum. A `h2` with `margin-bottom: 32px` followed by a `p` with `margin-top: 16px` produces 32px, not 48px. Collapse also reaches *through* parents: a parent with no padding or border lets its first child's top margin escape and apply outside it."
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-collapse.png",
+     "caption": "Margin collapse: two gaps meet and the browser keeps only the bigger one.",
+     "width": 430
+    },
+    {
+     "t": "p",
+     "text": "You do not fight collapse — you design around it. The modern convention in this book: **margins never carry layout responsibility between siblings**. Parent components own their inner padding; a `gap` on the flex/grid parent (Chapters 7–8) separates children; the reset's `* { margin: 0 }` guarantees no accidental collapse ever reaches you. Where you do keep margins, give them one direction only (`margin-block-end`) so no two ever touch."
+    },
+    {
+     "t": "h2",
+     "text": "5.4 Sizing that behaves: min, max, and the container pattern"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "The one layout pattern every page needs",
+     "code": "/* Every page in this book centers its content in a readable column. */\n.container {\n  width: min(100% - 3rem, 64rem);  /* never wider than 64rem, never touching edges */\n  margin-inline: auto;             /* equal left + right margin centers it */\n}\n\n/* Hero media that fills any width but can never become absurdly tall */\n.hero img {\n  width: 100%;\n  height: auto;\n  max-height: 32rem;\n  object-fit: cover;               /* crop, don't squash, when the box changes shape */\n}"
+    },
+    {
+     "t": "p",
+     "text": "`width: min(100% - 3rem, 64rem)` is a modern pattern worth internalizing: it is *fluid* (fills small screens, gutter included) and *capped* (never exceeds a comfortable reading measure on huge monitors) without a single media query. `min()`/`max()`/`clamp()` are the responsive toolbox of Chapter 9; here, note only that fixed widths are almost always the wrong answer, because you cannot know the size of the reader's screen."
+    },
+    {
+     "t": "callout",
+     "variant": "trap",
+     "title": "Height is a promise CSS cannot keep",
+     "body": "Fixed `height` on text containers is how text overflows the moment a translation runs one word longer or a reader bumps their font size. Constrain with `min-height` when you must, let content determine the rest, and if you need crop behaviour use `overflow` deliberately (Chapter 5.6)."
+    },
+    {
+     "t": "h2",
+     "text": "5.5 Borders, radius, and shadows as decoration"
+    },
+    {
+     "t": "p",
+     "text": "`border-radius` softens boxes — from `6px` on buttons to `999px` for pills; `50%` turns squares into circles for avatars. `box-shadow` lifts elements off the page; the sweet spot for cards is a soft, low-opacity shadow like `0 1px 3px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.08)` — two layers, tight near shadow plus a diffuse one. Shadows are decoration, not structure: if a box needs a shadow to be findable, the spacing around it is wrong. And remember `outline` is *not* a border — it sits outside without affecting layout, which is exactly what focus indicators need (Chapter 13)."
+    },
+    {
+     "t": "h2",
+     "text": "5.6 Overflow: what happens when content does not fit"
+    },
+    {
+     "t": "p",
+     "text": "When content exceeds its box, the default (`overflow: visible`) lets it spill out — occasionally charming, usually broken. `hidden` clips silently (a common cause of \"where did my button go?\"); `auto` and `scroll` add scrollbars only when needed. Beyond the four values, two modern pieces matter: `overflow-wrap: break-word` (in the reset) keeps long URLs from shattering layout, and `overflow: clip` clips harder than `hidden` without creating a scroll container at all. Any element with `overflow` beyond `visible` becomes a new **formatting context** — remember this when Chapter 6 explains float containment and stacking."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Every element is a box: content, padding, border, margin — inside to outside.",
+      "box-sizing: border-box (via the reset) makes width mean the visible box; no arithmetic bugs.",
+      "Padding is inside (background painted, adds to click target); margin is outside (transparent, separates siblings).",
+      "Adjacent vertical margins collapse to the larger one; use gap on parents and one-direction margins to sidestep it.",
+      "Fluid + capped sizing — width: min(100% - 3rem, 64rem) — beats fixed widths everywhere.",
+      "Shadows and radius are decoration; outlines are for focus; overflow requires a deliberate choice."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "n": 6,
+   "part": "Part II — The Language of Style",
+   "title": "Flow, Display and Positioning",
+   "kicker": "How elements get where they are: normal flow, the display property, float's retirement, position, and the two z-index rules that matter.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — The layout CSS applies with no effort at all: **normal flow** — block boxes stack vertically, inline boxes flow horizontally, both shapeshift via `display`.",
+      "**Why** — Flexbox and Grid (next two chapters) *modify* flow rather than replace it; position and z-index solve the small set of jobs flow cannot.",
+      "**When** — Flow handles documents beautifully; positioning is for overlays, badges, and sticky elements — not for primary layout.",
+      "**How** — Understand block/inline behavior, choose display deliberately, then use position (relative/absolute/fixed/sticky) with z-index discipline."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Normal flow: the layout you get for free"
+    },
+    {
+     "t": "p",
+     "text": "Delete every style from a page and it still has layout: **block-level** elements (`p`, `h1`, `section`, `div`) each take the full width available and stack downward; **inline** elements (`a`, `strong`, `span`, `em`) sit side by side within a line and wrap like words in a sentence. This is **normal flow**, and it is genuinely good — a well-marked-up HTML document with zero CSS is already a readable, accessible page. All sophisticated layout is a modification of this behavior, never a repudiation of it."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/flow-display.png",
+     "caption": "Figure 6.1 — Block boxes stack; inline boxes flow and wrap; inline-block does both jobs.",
+     "width": 480
+    },
+    {
+     "t": "h2",
+     "text": "6.2 display: the door between box types"
+    },
+    {
+     "t": "table",
+     "caption": "Table 6.1 — The display values that matter",
+     "headers": [
+      "Value",
+      "Behavior",
+      "Typical use"
+     ],
+     "rows": [
+      [
+       "block",
+       "Full-width stack; width/height/margins all apply",
+       "Sections, paragraphs, cards"
+      ],
+      [
+       "inline",
+       "Flows in a line; box ignores width/height, vertical margins",
+       "Links, emphasis inside text"
+      ],
+      [
+       "inline-block",
+       "Flows in a line but accepts full box styling",
+       "Badges, pill tags in a paragraph"
+      ],
+      [
+       "flex / inline-flex",
+       "Children become flex items (Chapter 7)",
+       "Navbars, button rows, media objects"
+      ],
+      [
+       "grid / inline-grid",
+       "Children become grid items (Chapter 8)",
+       "Page layouts, galleries"
+      ],
+      [
+       "none",
+       "Box not rendered at all, removed from flow",
+       "Details-to-open content, JS toggles"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "`display` does not change what an element *is* — it changes what kind of *box* it generates, and it applies to any element: you can make a `span` block or a `div` flex. `display: none` deserves a note beside `visibility: hidden`: `none` removes the box entirely (screen readers skip it); `visibility: hidden` hides it but keeps the space and can keep it in the accessibility tree. To hide from *sighted* users while keeping it for screen readers — a legitimate, specialist need — use the visually-hidden pattern from Chapter 13, not these two."
+    },
+    {
+     "t": "h2",
+     "text": "6.3 Float is retired — honor it and move on"
+    },
+    {
+     "t": "p",
+     "text": "`float` once powered every magazine layout on the web, and its residual job — making text wrap around an image — remains legitimate and pleasant (`shape-outside` even curves the text). But as a *layout* system, float has been superseded by Flexbox and Grid; clearing floats (the `clearfix` ritual) was the era's badge of suffering. In this book floats appear exactly once — images inside prose — and the reset's flow plus `flow-display` diagram are all the support they need. If a tutorial from years past teaches \"float-based layouts\", read it as history, not instruction."
+    },
+    {
+     "t": "h2",
+     "text": "6.4 position: the escape hatch from flow"
+    },
+    {
+     "t": "table",
+     "caption": "Table 6.2 — The four position values",
+     "headers": [
+      "Value",
+      "What it does",
+      "Canonical use"
+     ],
+     "rows": [
+      [
+       "static",
+       "Default: normal flow, offsets ignored",
+       "Everything, most of the time"
+      ],
+      [
+       "relative",
+       "Stays in flow; offsets shift it visually; creates a positioning anchor",
+       "Small nudges; parent of absolute children"
+      ],
+      [
+       "absolute",
+       "Removed from flow; positioned inside nearest positioned ancestor",
+       "Badges, dropdown panels, decorative overlays"
+      ],
+      [
+       "fixed",
+       "Removed from flow; anchored to the viewport",
+       "Floating action buttons, cookie banners"
+      ],
+      [
+       "sticky",
+       "In flow until it hits a threshold, then pinned",
+       "Table headers, section anchors, sticky nav"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "A notification badge — the canonical absolute pattern",
+     "code": ".inbox-link {\n  position: relative;         /* becomes the anchor for descendants */\n}\n\n.inbox-link .badge {\n  position: absolute;         /* positioned relative to .inbox-link */\n  top: -0.375rem;\n  right: -0.5rem;\n  min-width: 1.25rem;\n  padding: 0.125rem 0.375rem;\n  border-radius: 999px;\n  background: #ff6a3b;\n  color: #fff;\n  font-size: 0.75rem;\n  text-align: center;\n}"
+    },
+    {
+     "t": "p",
+     "text": "The rule to memorize: **an absolutely positioned element positions itself against the nearest ancestor with a `position` other than `static`**. If no such ancestor exists, it climbs all the way to the initial containing block (the page) — which is how \"my badge ended up in the top corner of the browser\" happens. Setting `position: relative` on the parent is the fix, and it changes nothing else about the parent's layout — the safest possible anchor."
+    },
+    {
+     "t": "h2",
+     "text": "6.5 z-index and stacking contexts: the two rules that matter"
+    },
+    {
+     "t": "p",
+     "text": "`z-index` orders overlapping positioned elements: higher numbers paint in front. Rule one — **z-index only works on positioned elements** (or flex/grid children): setting it on a `static` div does nothing, which is 90% of beginner \"z-index is broken\" reports. Rule two — **z-index compares within stacking contexts, not globally**: properties like `transform`, `opacity` below 1, `filter`, and `isolation: isolate` create a new context whose children compete *only inside it*."
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-z-index.png",
+     "caption": "Stacking contexts: once you climb into a new layer, your rank is local to that layer.",
+     "width": 430
+    },
+    {
+     "t": "p",
+     "text": "The professional discipline: keep the numbers tiny and the scopes local. A component that needs to overlap its neighbors declares `isolation: isolate` on itself and uses z-index values like 1 and 2 *inside*; page-level layers (header sticky, modal, toast) reserve a documented small set — this book uses 10 (sticky header), 50 (dropdown), 100 (modal), 200 (toast) and nothing above. Arbitrary 9999 values are technical debt you can see from space."
+    },
+    {
+     "t": "h2",
+     "text": "6.6 The sticky header, assembled properly"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Sticky navigation with a scroll-aware shadow",
+     "code": ".site-header {\n  position: sticky;       /* in flow until scrolled past, then pinned */\n  top: 0;                 /* pins to the top edge of the viewport */\n  z-index: 10;            /* page-level layer: above content, below modal */\n  background: #fdfbf7;    /* opaque: content must never show through */\n  box-shadow: 0 1px 0 rgb(30 43 40 / 0.08);\n}\n\n/* Respect readers who turn motion off (full treatment in Chapter 13). */\n@media (prefers-reduced-motion: reduce) {\n  .site-header {\n    transition: none;\n  }\n}"
+    },
+    {
+     "t": "p",
+     "text": "`sticky` is `relative` that becomes `fixed` at a scroll threshold — the modern way to keep a header visible, needing no JavaScript at all. Two failure modes to know: a sticky element sticks *within its parent*, so if the parent is exactly as tall as the header, you will never see it stick; and any ancestor with `overflow: hidden` quietly breaks stickiness — the classic \"sticky nav mysteriously not sticky\" cause. Sticky plus the opaque background plus a page-level z-index is one of this book's twelve production patterns, and you will reuse it in SproutBox."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Normal flow: blocks stack, inlines wrap; good HTML is a usable page before any CSS.",
+      "display selects the box type — block, inline, inline-block, flex, grid, none — independent of the element.",
+      "Float's layout career is over; text wrap around media is its one remaining job.",
+      "absolute positions against the nearest non-static ancestor — set position: relative on the intended anchor.",
+      "z-index works only on positioned/flex/grid items, and compares within stacking contexts, not globally.",
+      "Keep z-index small and documented; sticky is CSS-only pinned navigation — beware overflow:hidden ancestors."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "n": 7,
+   "part": "Part III — Modern Layout",
+   "title": "Flexbox: One-Dimensional Layout",
+   "kicker": "The axes model, grow/shrink/basis, and the dozen recipes that cover navbars, media objects, toolbars, and perfect centering.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — A one-dimensional layout system: children of a `display: flex` container line up along a **main axis** and align across a **cross axis**.",
+      "**Why** — Flexbox solves the layout tasks that fill real interfaces: distributing space, aligning items of unequal height, centering things without hacks.",
+      "**When** — Anything best described as *\"a row (or column) of items\"*: navigation, toolbars, card contents, media objects. Choose Grid (Chapter 8) when alignment matters in two dimensions at once.",
+      "**How** — Container properties steer the group (`justify-content`, `align-items`, `gap`, `flex-wrap`); item properties steer individuals (`flex-grow`, `flex-shrink`, `flex-basis`, `align-self`, `order`)."
+     ]
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/flexbox-axes.png",
+     "caption": "Figure 7.1 — The two axes. Every flexbox property is defined against them.",
+     "width": 470
+    },
+    {
+     "t": "h2",
+     "text": "7.1 The axes model — think directions, not left/right"
+    },
+    {
+     "t": "p",
+     "text": "Activate flexbox with `display: flex` on a parent; its children become **flex items** and stop obeying block stacking. Everything about the container is then expressed along two axes. The **main axis** points along the arrangement — left-to-right by default (`flex-direction: row`) or top-to-bottom (`column`). The **cross axis** is perpendicular to it. Here is the trap that catches everyone once: **`justify-content` always works along the main axis and `align-items` always along the cross axis** — so switching to `flex-direction: column` swaps what those two properties physically do. Internalize the axes and flexbox stops being a bag of mysterious keywords."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "The flex container's steering wheel",
+     "code": ".toolbar {\n  display: flex;\n  flex-direction: row;        /* or column; axes swap with it */\n  flex-wrap: wrap;            /* allow a second line instead of overflow */\n  justify-content: space-between;  /* main axis: flex-start | center | space-between … */\n  align-items: center;        /* cross axis: stretch (default) | center | baseline … */\n  gap: 1rem;                  /* clean, collapse-proof space between items */\n}"
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Distributing space: justify-content and gap"
+    },
+    {
+     "t": "p",
+     "text": "`justify-content` decides what happens to *leftover* space along the main axis: `flex-start` (default — pack to the start), `center`, `flex-end`, `space-between` (first and last items hug the edges — the classic navbar pattern), `space-around`, and `space-evenly`. For simple, even spacing prefer `gap` — it applies identically in both directions, never doubles at edges, and (crucially) it never collapses, ending the margin-collapse debate for flex children entirely."
+    },
+    {
+     "t": "h2",
+     "text": "7.3 The item superpowers: flex-grow, flex-shrink, flex-basis"
+    },
+    {
+     "t": "p",
+     "text": "Three properties control how items claim space along the main axis, and the shorthand `flex` bundles them: `flex: <grow> <shrink> <basis>`. **flex-basis** is the item's preferred size before space is distributed (`auto` — use the content size). **flex-grow** is the share of *leftover* space: with values 1 and 1, leftovers split evenly; with 2 and 1, the first claims double. **flex-shrink** is the reverse for *deficit* — who gives up space when the container is too small. Two idioms cover most needs: `flex: 1` (\"fill what's left\") and `flex: none` (\"this item is content-sized; never squish it\")."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "A sidebar-plus-content split that never dies",
+     "code": ".layout {\n  display: flex;\n  gap: 2rem;\n  min-height: 0;              /* lets children shrink below content height (see trap) */\n}\n\n.layout .sidebar {\n  flex: none;                 /* fixed appetite: keep my natural width */\n  width: 16rem;\n}\n\n.layout .content {\n  flex: 1;                    /* grow to absorb all remaining width */\n  min-width: 0;               /* allow internal shrink - the anti-overflow switch */\n}"
+    },
+    {
+     "t": "callout",
+     "variant": "trap",
+     "title": "The min-width: 0 rescue (learn it before you need it)",
+     "body": "Flex items refuse to shrink below their *content's minimum size* — so a long unbroken URL or table inside a flex child can blow the whole row out of the viewport. The cure is one line on the affected item: `min-width: 0` (or `min-height: 0` in a column). When a flex layout overflows for no visible reason, this is the first suspect. The pair `flex: 1` + `min-width: 0` is the professional\"make this pane take the rest and stay scrollable\" recipe."
+    },
+    {
+     "t": "h2",
+     "text": "7.4 Alignment: align-items, align-self, align-content"
+    },
+    {
+     "t": "p",
+     "text": "`align-items` sets the cross-axis alignment for the whole row: `stretch` (default — items fill the cross size, which is why equal-height cards come free), `center`, `flex-start`, `flex-end`, and `baseline` (align text baselines — the typographer's favorite for mixed-size rows). Any item can opt out with `align-self`. When `flex-wrap` has produced *multiple lines*, `align-content` distributes those lines within the container — distinct from `align-items`, which still works *within* each line. The two-axes thinking from 7.1 makes all of these obvious instead of arbitrary."
+    },
+    {
+     "t": "h2",
+     "text": "7.5 The recipes: five patterns you will type weekly"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "sprout-ui layout recipes",
+     "code": "/* 1. Perfect centering - the one that used to need three hacks */\n.center {\n  display: flex;\n  align-items: center;        /* cross axis */\n  justify-content: center;    /* main axis */\n  min-height: 100dvh;\n}\n\n/* 2. Navbar: brand left, links center, actions right */\n.navbar {\n  display: flex;\n  align-items: center;\n  gap: 1.5rem;\n}\n.navbar .brand    { flex: none; }\n.navbar nav       { flex: 1; }              /* absorb middle space */\n.navbar .actions  { flex: none; margin-inline-start: auto; }\n\n/* 3. Media object: avatar + text, the internet's oldest component */\n.media {\n  display: flex;\n  gap: 0.75rem;\n}\n.media .avatar { flex: none; width: 3rem; height: 3rem; border-radius: 50%; }\n.media .body   { flex: 1; min-width: 0; }\n\n/* 4. Button group that wraps politely */\n.actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.75rem;\n  justify-content: flex-end;\n}\n\n/* 5. Equal-height card row (stretch comes free) */\n.cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1.5rem;\n}\n.cards .card { flex: 1 1 18rem; }   /* basis 18rem: wrap point, not a breakpoint */"
+    },
+    {
+     "t": "p",
+     "text": "Recipe 5 hides a professional insight: `flex: 1 1 18rem` is a *responsive* layout with zero media queries — cards sit side by side while the row fits and wrap when it does not, based on their own width, not the viewport's. The same trick with Grid (`auto-fit` + `minmax`, Chapter 8) is even cleaner, but this is the flexbox flavor and it deserves a place in your fingers."
+    },
+    {
+     "t": "h2",
+     "text": "7.6 Debugging flexbox in DevTools"
+    },
+    {
+     "t": "p",
+     "text": "DevTools draws the axes for you: inspect a flex container and hover the little `flex` badge in the Elements panel to see the main axis arrow and item numbers. The Styles pane shows `justify-content`/`align-items` changes live; the Layout panel (Chrome/Firefox) overlays every flex container on the page. When a row misbehaves, ask the three questions in order: *which direction is the main axis?* (`flex-direction`), *who is distributing space along it?* (`justify-content`, `flex`), *who aligns across it?* (`align-items`). Nine out of ten flexbox bugs die at question one."
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-flex-grid.png",
+     "caption": "Choosing between Flexbox (a lane) and Grid (city blocks) — one dimension versus two.",
+     "width": 430
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "display: flex creates a flex container; children become flex items on a main axis and cross axis.",
+      "flex-direction swaps the axes; justify-content is main-axis, align-items is cross-axis, always.",
+      "gap gives clean, non-collapsing spacing; flex-wrap allows multi-line rows.",
+      "flex: <grow> <shrink> <basis>; flex: 1 fills leftovers, flex: none protects content-sized items.",
+      "min-width: 0 (or min-height: 0) is the cure for flex items refusing to shrink around long content.",
+      "Five recipes cover most UI: centering, navbar, media object, wrapping actions, equal-height cards."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "n": 8,
+   "part": "Part III — Modern Layout",
+   "title": "CSS Grid: Two-Dimensional Layout",
+   "kicker": "Tracks, lines, named areas, auto-fit/minmax — the responsive gallery with zero media queries — and the page layouts Grid was born for.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — A two-dimensional layout system: the container declares rows *and* columns; children are placed into cells, spans, or named areas.",
+      "**Why** — Whole-page layouts (header/sidebar/main/footer) and multi-dimensional galleries are exactly Grid's design target; they are clumsy in pure flexbox.",
+      "**When** — Both dimensions matter simultaneously. Inside a single grid cell you will usually place another flex container — the two compose; they do not compete.",
+      "**How** — Define tracks with `grid-template-columns/rows`, optionally name areas, then place items — or let auto-placement + `minmax()` + `auto-fit` do it responsively."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.1 Defining the grid: tracks and the fr unit"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "grid-template-columns, from fixed to fluid",
+     "code": ".page {\n  display: grid;\n  grid-template-columns: 16rem 1fr;   /* sidebar + everything else */\n  grid-template-rows: auto 1fr auto;  /* header, stretchy main, footer */\n  min-height: 100dvh;\n  gap: 1.5rem;\n}\n\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);  /* three equal columns */\n  gap: 1.5rem;\n}"
+    },
+    {
+     "t": "p",
+     "text": "**Tracks** are rows and columns; sizes accept px and rem, percentages, `auto` (content-sized), and — the native unit of grid — **fr**: a *fraction of leftover space* after fixed tracks are served. `1fr 2fr` divides leftovers one-third/two-thirds; `1fr` alone means *\"take everything remaining\"*. `gap` works exactly as in flexbox, in both dimensions (`row-gap`/`column-gap` when they differ)."
+    },
+    {
+     "t": "h2",
+     "text": "8.2 Lines, spans, and named areas"
+    },
+    {
+     "t": "p",
+     "text": "Grid tracks sit between numbered **grid lines** — column line 1 is the grid's left edge in LTR writing. Items can be placed by line (`grid-column: 1 / 3` — start at line 1, end at line 3) or by span (`grid-column: span 2` — occupy two tracks). For whole-page layouts, though, the flagship feature is **named areas**: draw the page as ASCII art and let the browser parse it."
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/grid-areas.png",
+     "caption": "Figure 8.1 — grid-template-areas: the layout as a picture, the picture as the source of truth.",
+     "width": 470
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "The classic page layout, drawn in the stylesheet",
+     "code": ".page {\n  display: grid;\n  min-height: 100dvh;\n  grid-template-areas:\n    \"header header header\"\n    \"sidebar main  aside\"\n    \"footer footer footer\";\n  grid-template-columns: 16rem 1fr 14rem;\n  grid-template-rows: auto 1fr auto;\n  gap: 1.5rem;\n}\n\n.page > .site-header { grid-area: header; }\n.page > .sidebar     { grid-area: sidebar; }\n.page > main         { grid-area: main; }\n.page > .aside       { grid-area: aside; }\n.page > .site-footer { grid-area: footer; }\n\n/* Mobile: same DOM, different map - no markup changes */\n@media (max-width: 47.99rem) {\n  .page {\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"aside\"\n      \"footer\";\n    grid-template-columns: 1fr;\n  }\n}"
+    },
+    {
+     "t": "p",
+     "text": "Read what changed between desktop and mobile: *one declaration*. The DOM is untouched; the map simply re-routes. This is why teams prefer `grid-template-areas` for top-level layout — the structure is legible in one glance, reviewable in pull requests, and rearrangeable without touching HTML. Each quoted string is one row; each name is one column; a name repeated across a row *spans* those columns."
+    },
+    {
+     "t": "h2",
+     "text": "8.3 The responsive gallery: auto-fit, minmax, zero media queries"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "The pattern that replaces a wall of breakpoints",
+     "code": ".card-grid {\n  display: grid;\n  /* As many columns as fit, each never narrower than 16rem: */\n  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));\n  gap: 1.5rem;\n}"
+    },
+    {
+     "t": "p",
+     "text": "`repeat(auto-fit, minmax(16rem, 1fr))` says: *\"create as many columns as fit, each at least 16rem wide, sharing space equally.\"* Wide viewport → four columns; laptop → three; phone → one. No media query, no orphan card stranded at half-width (that is what distinguishes `auto-fit` from `auto-fill`: auto-fit collapses empty tracks, so items stretch to fill the row). Add `grid-auto-flow: dense` when mixed-size cards should backfill gaps. This one pattern is Chapter 9's responsive philosophy in miniature — make components decide from *their own* available space."
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "Grid or Flexbox? The interview answer",
+     "body": "Ask: does alignment matter in two dimensions at once, or am I arranging a page of regions? → Grid. Am I distributing a single row or column of items? → Flexbox. Real pages nest both: Grid for the page skeleton and card galleries, Flexbox inside components. Framing them as rivals is the beginner mistake; framing them as layers is the professional one."
+    },
+    {
+     "t": "h2",
+     "text": "8.4 Alignment, subgrid, and the patterns worth memorizing"
+    },
+    {
+     "t": "p",
+     "text": "Grid speaks the same alignment language as flexbox — `justify-items`/`align-items` set defaults for all cells, `justify-self`/`align-self` override per item, and `place-items: center` is the shorthand pair (the grid-flavored perfect centering). One modern upgrade worth knowing by name: **subgrid** lets a nested grid inherit its parent's tracks, so card rows with ragged content align their internal rows (title / body / footer) across the whole row — the last excuse for equal-height hacks, now broadly supported."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "sprout-ui: dashboard shell + aligned card internals",
+     "code": ".dash {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));\n  gap: 1.5rem;\n}\n\n.dash .card {\n  display: grid;\n  grid-template-rows: subgrid;   /* adopt the parent's row tracks */\n  grid-row: span 3;              /* title, body, actions each get a row */\n}"
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-tokens.png",
+     "caption": "Levers, not per-lamp fiddling: systems (tokens, grid, flex recipes) beat one-off tweaks.",
+     "width": 430
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Grid lays out two dimensions at once: grid-template-columns/rows declare tracks; fr divides leftover space.",
+      "Place items by numbered lines, spans, or named areas; grid-template-areas is a readable layout map.",
+      "repeat(auto-fit, minmax(min, 1fr)) is the responsive gallery with zero media queries.",
+      "auto-fit collapses empty tracks (items stretch); auto-fill keeps them (places align).",
+      "Grid and flexbox compose: grid for page skeletons and galleries, flex inside components.",
+      "subgrid aligns card internals across a row; place-items: center is grid's perfect centering."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "n": 9,
+   "part": "Part III — Modern Layout",
+   "title": "Responsive Design",
+   "kicker": "Mobile-first media queries, fluid type with clamp(), responsive images, container queries — one layout that serves every screen.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — Designing one layout that adapts to any screen: fluid foundations, additive breakpoints, fluid typography, flexible media, and component-level queries.",
+      "**Why** — More than half of all web traffic is a phone; fixed-width layouts are unreadable there, and Google indexes the mobile version of your page.",
+      "**When** — Every project, from the first line of CSS. Responsive is not a phase you bolt on in Chapter 14 — it is how the book has styled everything since Chapter 4.",
+      "**How** — Write the small-screen layout first with no media query; add `min-width` queries as enhancements; use clamp() and auto-fit so components respond without any query at all."
+     ]
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/breakpoints.png",
+     "caption": "Figure 9.1 — Mobile-first: base styles are the phone layout; each query adds, never rewrites.",
+     "width": 480
+    },
+    {
+     "t": "h2",
+     "text": "9.1 Mobile-first, stated honestly"
+    },
+    {
+     "t": "p",
+     "text": "Mobile-first is two decisions, not one. The *strategy*: design the phone layout first because constraining space forces you to decide what content actually matters — and the desktop version then becomes an enhancement, not a fight. The *mechanics*: write base styles for small screens, then layer on `@media (min-width: …)` queries that *add* complexity as space appears. The inverted habit — `max-width` queries that un-do desktop rules on phones — produces stylesheets where three queries fight each other and nobody remembers which rule wins. In this book, every `min-width` query is additive by construction, and the reset's viewport meta (Chapter 3) is what makes phones honor it."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "An additive min-width query, done the book's way",
+     "code": "/* Base (all screens, written for phones first) */\n.features {\n  display: grid;\n  gap: 1.5rem;\n}\n\n/* From 40rem up: two columns */\n@media (min-width: 40rem) {\n  .features {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n/* From 64rem up: three columns and a little more breathing room */\n@media (min-width: 64rem) {\n  .features {\n    grid-template-columns: repeat(3, 1fr);\n    gap: 2rem;\n  }\n}"
+    },
+    {
+     "t": "h2",
+     "text": "9.2 The standard breakpoint set"
+    },
+    {
+     "t": "p",
+     "text": "Resist the temptation to write a query for every device you own; devices change yearly, content should not. This book uses four content-driven breakpoints, expressed in rem so they respect reader font-size settings: base (everything stacks), `40rem` (side-by-side pairs become possible), `64rem` (full navigation, sidebar layouts, three-up galleries), `80rem` (wider container, larger type). The honest rule for choosing a breakpoint: **add one when the layout stops looking good** — not when a particular phone ships."
+    },
+    {
+     "t": "h2",
+     "text": "9.3 Fluid typography and spacing with clamp()"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Type that scales smoothly — no query required",
+     "code": ":root {\n  /* clamp(minimum, fluid-preferred, maximum) */\n  --text-0: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);   /* body */\n  --text-4: clamp(2rem, 1.6rem + 2vw, 3.25rem);        /* hero headline */\n  --space-6: clamp(2rem, 1.5rem + 2.5vw, 4rem);        /* section rhythm */\n}\n\n.hero h1 {\n  font-size: var(--text-4);      /* never below 2rem, never above 3.25rem,\n                                    gliding with the viewport in between */\n}"
+    },
+    {
+     "t": "p",
+     "text": "`clamp(min, preferred, max)` computes the middle value from viewport units but never lets the result leave your bounds — headlines grow on big screens, shrink on phones, and are *capped* so a 4K monitor cannot produce a 9rem monster. The pattern above (a `rem` floor plus a small `vw` term) is the standard recipe from this book's token file, where `--text-*` and `--space-*` scales live. Fluid scale plus `min()`-capped containers (Chapter 5) means most of your layout is responsive *before* any media query runs."
+    },
+    {
+     "t": "h2",
+     "text": "9.4 Viewport units and the mobile-browser traps"
+    },
+    {
+     "t": "p",
+     "text": "`100vh` has a famous mobile bug: phone browsers retract their URL bar as you scroll, so `100vh` can be *taller* than what is visible — cutting off the bottom of a hero. The modern units fix it: `dvh` (dynamic viewport height — updates as the bar retracts), `svh` (smallest — safest for must-see content), `lvh` (largest). Use `min-height: 100dvh` on heroes and page shells; the reset in Chapter 5 already does. Horizontal overflow has its own rule worth reciting: *nothing on a phone may scroll sideways* — hunt down fixed widths and long strings (`overflow-wrap: break-word` is in the reset for exactly this) whenever the device toolbar shows a scrollbar at the bottom."
+    },
+    {
+     "t": "h2",
+     "text": "9.5 Responsive images: srcset, sizes, and the picture element"
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "Ship pixels proportional to the screen, not to the biggest screen",
+     "code": "<!-- Resolution switching: same photo, several sizes -->\n<img\n  src=\"img/hero-800.webp\"\n  srcset=\"img/hero-400.webp 400w,\n          img/hero-800.webp 800w,\n          img/hero-1600.webp 1600w\"\n  sizes=\"(min-width: 64rem) 720px, 100vw\"\n  alt=\"Fresh meal boxes packed with seasonal vegetables\"\n  width=\"800\" height=\"533\"\n  loading=\"lazy\"\n  decoding=\"async\">\n\n<!-- Art direction: a different crop on small screens -->\n<picture>\n  <source media=\"(min-width: 40rem)\" srcset=\"img/team-wide.webp\">\n  <img src=\"img/team-tall.webp\" alt=\"The SproutBox packing team\"\n       width=\"800\" height=\"1000\">\n</picture>"
+    },
+    {
+     "t": "p",
+     "text": "`srcset` lists image files with their real pixel widths; `sizes` tells the browser how wide the slot will be under each condition — together they let the browser pick the cheapest file that still looks sharp, which routinely saves 60–80% of image weight on phones. `loading=\"lazy\"` defers off-screen images; explicit `width`/`height` (or `aspect-ratio` in CSS) reserves the box so text below does not jump when the image lands — the layout-shift killer from Chapter 13. `<picture>` is for *art direction*: genuinely different crops per layout, not just different sizes."
+    },
+    {
+     "t": "h2",
+     "text": "9.6 Container queries: components that respond to their own width"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "The card that knows how much room it has",
+     "code": ".card-container {\n  container-type: inline-size;   /* this element becomes a query container */\n}\n\n.card {\n  display: grid;\n  gap: 1rem;\n}\n\n@container (min-width: 26rem) {\n  .card {\n    grid-template-columns: 10rem 1fr;  /* wide slot: image beside text */\n  }\n}"
+    },
+    {
+     "t": "p",
+     "text": "Media queries ask about the *viewport*; container queries ask about the *component's container* — and that difference matters more every year, because the same card may render in a full-width main column on desktop and a narrow sidebar on the *same* viewport. Mark an ancestor with `container-type: inline-size`, then branch the component on `@container`. Combined with subgrid and `auto-fit`, this completes the modern toolkit: your components finally carry their responsiveness with them, wherever they are placed."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Mobile-first = strategy (design small first) + mechanics (additive min-width queries).",
+      "Use four content-driven breakpoints in rem (base / 40 / 64 / 80rem); add queries when the layout demands it.",
+      "clamp(min, preferred, max) gives fluid type and spacing with hard bounds.",
+      "100dvh (not 100vh) for mobile full-height sections; sideways scrolling on phones is always a bug.",
+      "srcset + sizes + lazy + explicit dimensions = fast, stable images; <picture> for real art direction.",
+      "@container queries let components adapt to their own slot — the final responsive unlock."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "n": 10,
+   "part": "Part IV — Craft and Production",
+   "title": "Design Tokens, Typography and Color",
+   "kicker": "The token file that governs the whole site: type scales, spacing rhythm, color system — and the five-minute re-theme that proves it.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — **Design tokens**: named design decisions (`--color-brand`, `--space-4`, `--text-4`) defined once as CSS custom properties and referenced everywhere.",
+      "**Why** — Tokens turn styling from hundreds of one-off values into a small set of governed decisions — the difference between a *site* and a pile of styles.",
+      "**When** — From your second stylesheet onward. The payoff is re-theming, dark mode, and consistency for near-zero ongoing cost.",
+      "**How** — One `tokens.css` file at `:root`, organized by category (color, type, space, radius, shadow, motion), consumed via `var()` by every component."
+     ]
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/tokens-pipeline.png",
+     "caption": "Figure 10.1 — One file, every component obeys; re-theming is editing six values.",
+     "width": 480
+    },
+    {
+     "t": "h2",
+     "text": "10.1 Custom properties: variables the cascade understands"
+    },
+    {
+     "t": "p",
+     "text": "CSS custom properties (`--name: value`) are declared and read with `var(--name)` — and unlike Sass variables of old, they are *live*: they participate in the cascade, inherit down the DOM, and can be re-declared in any scope. A token re-declared on `.theme-dark` changes every descendant instantly — that is the entire dark-mode mechanism you will build below. Two rules keep them healthy: declare tokens **only** in `tokens.css` at `:root` (plus deliberate theme scopes), and consume them **only** via `var()` in component code — a literal hex value appearing in `style.css` is a bug in this book's architecture."
+    },
+    {
+     "t": "h2",
+     "text": "10.2 The token file, complete"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "css/tokens.css — the single source of truth",
+     "code": ":root {\n  /* ---- Color: brand ramp (one hue, seven stops) ------------------ */\n  --color-brand-050: hsl(171 72% 96%);\n  --color-brand-100: hsl(171 72% 90%);\n  --color-brand-300: hsl(171 52% 62%);\n  --color-brand-500: hsl(171 72% 31%);   /* primary teal */\n  --color-brand-700: hsl(171 74% 22%);\n\n  /* ---- Color: neutrals (warm gray, one hue from the paper) ------- */\n  --color-ink: hsl(165 12% 14%);          /* body text */\n  --color-ink-soft: hsl(165 8% 38%);      /* secondary text */\n  --color-line: hsl(165 10% 86%);         /* borders, dividers */\n  --color-paper: hsl(40 43% 98%);         /* page background */\n  --color-surface: hsl(40 33% 95%);       /* cards, wells */\n\n  /* ---- Color: accents -------------------------------------------- */\n  --color-accent: hsl(17 100% 62%);       /* orange CTA */\n  --color-accent-ink: hsl(17 85% 30%);    /* readable orange for text */\n  --color-danger: hsl(0 72% 42%);\n  --color-success: hsl(152 55% 32%);\n\n  /* ---- Typography scale (fluid, Chapter 9 recipe) ---------------- */\n  --text-0: clamp(1rem, 0.93rem + 0.3vw, 1.0625rem);\n  --text-1: clamp(1.125rem, 1.02rem + 0.45vw, 1.25rem);\n  --text-2: clamp(1.35rem, 1.2rem + 0.7vw, 1.625rem);\n  --text-3: clamp(1.6rem, 1.42rem + 1vw, 2.1rem);\n  --text-4: clamp(2rem, 1.6rem + 2vw, 3.25rem);\n\n  /* ---- Spacing scale (4px rhythm: nothing between the stops) ----- */\n  --space-1: 0.25rem;   /*  4px - icon nudge, chip inner */\n  --space-2: 0.5rem;    /*  8px - tight stacks */\n  --space-3: 0.75rem;   /* 12px - related items */\n  --space-4: 1rem;      /* 16px - default component padding */\n  --space-5: 1.5rem;    /* 24px - card padding, grid gaps */\n  --space-6: clamp(2.5rem, 2rem + 2.5vw, 4rem);   /* section rhythm */\n  --space-7: clamp(4rem, 3rem + 5vw, 7rem);       /* band spacing */\n\n  /* ---- Shape, elevation, motion ---------------------------------- */\n  --radius-sm: 0.375rem;\n  --radius-md: 0.75rem;\n  --radius-lg: 1.25rem;\n  --radius-pill: 999px;\n  --shadow-1: 0 1px 2px hsl(165 30% 10% / 0.10);\n  --shadow-2: 0 4px 16px hsl(165 30% 10% / 0.12);\n  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);\n  --dur-fast: 150ms;\n  --dur-slow: 320ms;\n}"
+    },
+    {
+     "t": "p",
+     "text": "Three organizational ideas to steal. First, **ramps over one-offs**: colors exist as numbered stops of one hue (050 near-white → 700 deep), so \"a lighter teal for hover\" is `--color-brand-300`, not a new mystery hex. Second, a **spacing scale on a 4px rhythm** with nothing between the stops: if a design needs 18px, the answer is `--space-5` (24) or `--space-4` (16) — a decision about rhythm, not a negotiation with pixels. Third, **motion tokens** declared here once (Chapter 11 consumes them), because transitions scattered across a stylesheet drift out of sync within weeks."
+    },
+    {
+     "t": "h2",
+     "text": "10.3 Typography that reads"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Type setup: fonts, line height, measure, rhythm",
+     "code": "body {\n  font-family: \"Inter\", system-ui, -apple-system, sans-serif;\n  font-size: var(--text-0);\n  line-height: 1.6;              /* 1.5-1.7 for body text; headings tighter */\n  color: var(--color-ink);\n  background: var(--color-paper);\n}\n\nh1, h2, h3 {\n  line-height: 1.15;             /* big text can breathe less */\n  letter-spacing: -0.01em;       /* large optical sizes tighten slightly */\n  font-weight: 700;\n  color: var(--color-ink);\n  text-wrap: balance;            /* avoids one-word orphan last lines */\n}\n\n.prose {\n  max-width: 68ch;               /* THE measure: 45-75 characters per line */\n}\n\n.prose > * + * {\n  margin-block-start: var(--space-4);  /* vertical rhythm between blocks */\n}"
+    },
+    {
+     "t": "p",
+     "text": "Four measurable rules carry most of typography. **Line length**: 45–75 characters per line (`68ch` is a fine default) — the single biggest readability lever on wide screens, which is why Chapter 5's container pattern matters. **Line height**: 1.5–1.7 for body, tighter (≈1.15) for headings. **Vertical rhythm**: consistent `margin-block-start` between sibling blocks, ideally from the scale. **Hierarchy through size and weight, not novelty**: the type scale (five stops) plus weights 400/700 are enough — a page that introduces six font sizes looks broken, not rich."
+    },
+    {
+     "t": "callout",
+     "variant": "note",
+     "title": "Web fonts, loaded properly",
+     "body": "System fonts are instant and free; a custom font costs a download you must budget. When you do ship one: `font-display: swap` shows text immediately in a fallback (never blank), preload only the one file you truly need, subset to the characters you use, and prefer modern formats (woff2). Verify with the Network panel: a \"web font\" that downloads 300KB in four files is a performance bug, not a style choice."
+    },
+    {
+     "t": "h2",
+     "text": "10.4 The color system and accessible contrast"
+    },
+    {
+     "t": "p",
+     "text": "Because tokens are `hsl()`, the ramp is *reasoned* rather than sampled: same hue, stepped lightness. Contrast is the non-negotiable constraint — WCAG (Chapter 13) requires **4.5:1** for body text and **3:1** for large text and UI borders; check every text/surface pair once, in the token file, and the whole site inherits compliance. Build dark mode by re-declaring the *same token names* under a theme scope — the components never change, which is the proof the architecture works."
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Dark mode in eleven lines, because tokens exist",
+     "code": "@media (prefers-color-scheme: dark) {\n  :root {\n    --color-paper: hsl(170 18% 8%);\n    --color-surface: hsl(170 16% 12%);\n    --color-line: hsl(170 12% 24%);\n    --color-ink: hsl(40 20% 93%);\n    --color-ink-soft: hsl(40 10% 70%);\n    --color-brand-500: hsl(171 60% 55%);  /* lighter teal for dark bg */\n    --shadow-2: 0 4px 16px hsl(0 0% 0% / 0.5);\n  }\n}\n\n/* Optional manual override, wired to a toggle button */\n:root[data-theme=\"dark\"] { /* same seven re-declarations as above */ }"
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-darkmode.png",
+     "caption": "Dark mode done right: one switch, zero component edits — that is what tokens buy.",
+     "width": 430
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Design tokens are CSS custom properties declared at :root in tokens.css; components consume via var() only.",
+      "Color ramps (050–700) and 4px spacing scales turn design decisions into a governed vocabulary.",
+      "Body measure 45–75ch, line-height 1.5–1.7, tighter headings, text-wrap: balance.",
+      "Check contrast at the token level: 4.5:1 body, 3:1 large text and UI borders.",
+      "Dark mode is re-declaring tokens in a media query or [data-theme] scope — components untouched.",
+      "Web fonts need font-display: swap, subsetting, and a Network-panel budget."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "n": 11,
+   "part": "Part IV — Craft and Production",
+   "title": "Motion: Transitions and Animations",
+   "kicker": "Motion with meaning: the transition/transform toolkit, keyframe animation, scroll effects, and the accessibility rules that keep it humane.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — CSS motion: **transitions** (state A → state B, user-triggered) and **animations** (multi-step keyframes, time-triggered), both cheap when driven by `transform` and `opacity`.",
+      "**Why** — Motion explains change: what just appeared, what you just opened, where the thing you clicked went. Done well it is comprehension; done badly it is noise.",
+      "**When** — Feedback on interaction (hover, focus, open/close) and state storytelling (load-in, step transitions). Never for decoration the reader cannot dismiss.",
+      "**How** — Transition the cheap properties with tokens for duration and easing; animate keyframes sparingly; always pair with prefers-reduced-motion."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.1 Transitions: the state-change toolkit"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Anatomy of a transition — sprout-ui buttons",
+     "code": ".btn {\n  background: var(--color-brand-500);\n  color: #fff;\n  transition:\n    background-color var(--dur-fast) var(--ease-out),\n    transform var(--dur-fast) var(--ease-out),\n    box-shadow var(--dur-fast) var(--ease-out);\n}\n\n.btn:hover {\n  background: var(--color-brand-700);\n  transform: translateY(-1px);\n  box-shadow: var(--shadow-2);\n}\n\n.btn:active {\n  transform: translateY(0);      /* press: come back down */\n  box-shadow: var(--shadow-1);\n}"
+    },
+    {
+     "t": "p",
+     "text": "The declaration reads: *\"when these properties change value, spend `--dur-fast` (150ms) arriving via `--ease-out`.\"* Three grammar points. **Duration**: UI feedback lives at 100–300ms; anything past ~400ms feels laggy, not luxurious. **Easing**: `ease-out` for things *entering* (fast start, gentle stop), `ease-in` for leaving, and the tokens' `cubic-bezier(0.22, 1, 0.36, 1)` for a polished modern feel; `linear` is for loops, not interactions. **Property choice**: transition `background-color`, `color`, `transform`, `opacity`, `box-shadow` — not `width`, `height`, `top`, or `left`, which force expensive layout every frame (Chapter 1's pipeline explains why)."
+    },
+    {
+     "t": "callout",
+     "variant": "warn",
+     "title": "Transition: all is a bug waiting to happen",
+     "body": "`transition: all` animates every property that ever changes — including ones you did not intend (a theme swap suddenly slides every background). List the properties you mean. It is two more words, and your motion stays deliberate and fast forever."
+    },
+    {
+     "t": "h2",
+     "text": "11.2 transform: the cheap superpower"
+    },
+    {
+     "t": "p",
+     "text": "`transform` moves, scales, rotates, and skews an element *after* layout — the browser composites it on the GPU, so it stays smooth even on cheap phones. Lift with `translateY(-2px)`, grow with `scale(1.02)`, spin icons with `rotate(45deg)`, flip panels with `scaleX(-1)`. Because transforms do not participate in layout, animating them triggers zero reflow — this is why the hover recipes in this chapter lift with transform rather than nudging `margin-top`, which would shove the whole page around."
+    },
+    {
+     "t": "h2",
+     "text": "11.3 Keyframe animations: when states are not enough"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "A load-in animation for the hero (sprout-ui)",
+     "code": "@keyframes rise-in {\n  from {\n    opacity: 0;\n    transform: translateY(12px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n.hero > * {\n  animation: rise-in var(--dur-slow) var(--ease-out) both;\n}\n\n/* Stagger: each child starts a beat later */\n.hero > *:nth-child(2) { animation-delay: 80ms; }\n.hero > *:nth-child(3) { animation-delay: 160ms; }"
+    },
+    {
+     "t": "p",
+     "text": "`@keyframes` names a timeline; `animation` applies it with duration, easing, delay, and — the property people forget — `fill-mode`: `both` makes the element hold the `from` state before the animation starts (no flash of unanimated content) and the `to` state after. Loops (`animation-iteration-count: infinite`) are for genuinely looping subjects — spinners, pulsing status dots — and each loop needs a **pause**: a point where the motion is static for a beat, or the page looks like it is vibrating."
+    },
+    {
+     "t": "h2",
+     "text": "11.4 Motion that respects the reader"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "prefers-reduced-motion: the non-optional pairing",
+     "code": "@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}"
+    },
+    {
+     "t": "p",
+     "text": "Operating systems offer *Reduce Motion* (vestibular disorders, motion sickness, plain preference); `prefers-reduced-motion: reduce` is how CSS honors it. The snippet above — in every stylesheet this book ships — collapses all animation to near-zero while leaving the final states intact: buttons still respond, panels still open, nothing spins. It is eight lines, it is an accessibility expectation (Chapter 13 lists it in the audit), and it costs one media query. Note the one sanctioned `!important` in this book: it exists to beat inline animation styles in third-party widgets."
+    },
+    {
+     "t": "h2",
+     "text": "11.5 Scroll effects and the polish kit"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Smooth scrolling and scroll-driven reveals",
+     "code": "html {\n  scroll-behavior: smooth;   /* anchor jumps glide - disabled by the\n                                reduced-motion rule above */\n}\n\n/* Reveal-on-scroll without a scroll listener: */\n.reveal {\n  animation: rise-in var(--dur-slow) var(--ease-out) both;\n  animation-timeline: view();       /* progress tied to the element's\n                                       position in the viewport */\n  animation-range: entry 0% entry 40%;\n}\n\n/* Fixed header doing its job while content scrolls under it */\n.site-header { backdrop-filter: blur(6px); background: hsl(40 43% 98% / 0.85); }"
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-ship.png",
+     "caption": "The last 10% — motion, polish, and a clean deploy — is what makes a site feel finished.",
+     "width": 430
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Transitions animate state changes; keyframe animations run timelines; both are cheap via transform/opacity.",
+      "Durations 100–300ms; ease-out for entering, ease-in for leaving; tokens keep everything in sync.",
+      "Never transition width/height/top/left (layout every frame); never transition: all.",
+      "transform animates without reflow: lift with translateY, grow with scale.",
+      "prefers-reduced-motion pairing is mandatory accessibility practice, not an optional garnish.",
+      "animation-fill-mode: both prevents flash; loops need pauses; scroll-behavior: smooth + animation-timeline handle scroll effects CSS-only."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "n": 12,
+   "part": "Part IV — Craft and Production",
+   "title": "Components and CSS Architecture",
+   "kicker": "From stylesheet to system: BEM naming, component contracts, @layer layering, and the sprout-ui kit that makes page 20 as safe as page 2.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — A way to organize CSS so that hundreds of components can coexist: naming conventions (BEM), file layering (@layer), and small reusable pieces with predictable APIs.",
+      "**Why** — Untamed CSS grows linearly painful: one selector here, an !important there, until nobody dares move anything. Architecture is what keeps speed at scale.",
+      "**When** — The moment more than one page shares styles — which in this book is Chapter 4 onward, formalized here.",
+      "**How** — Name blocks/elements/modifiers in BEM, declare layers (reset, tokens, base, components, utilities), and build a small kit (sprout-ui) of verified pieces."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.1 Thinking in components"
+    },
+    {
+     "t": "p",
+     "text": "A **component** is a self-contained piece of interface — a card, a button, a navbar — with three parts professionals define explicitly: *structure* (its HTML), *appearance* (its CSS class), and a **contract**: what classes it accepts, what states it supports, what it looks like at the edges. The contract is what makes a component reusable — the difference between \"the card that works on the homepage\" and \"the card\". A useful contract question to write down before styling anything: *\"What happens when this component is dropped into a container half this wide, with ten times the text?\"* — the answers (wrap, truncate, reflow) are your responsive and content rules."
+    },
+    {
+     "t": "h2",
+     "text": "12.2 BEM: one naming convention, zero specificity wars"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "BEM by example: the sprout-ui card",
+     "code": "/* Block: the standalone component */\n.card {\n  background: var(--color-surface);\n  border: 1px solid var(--color-line);\n  border-radius: var(--radius-md);\n  padding: var(--space-5);\n}\n\n/* Element: a part of the block, double underscore */\n.card__title { font-size: var(--text-2); line-height: 1.2; }\n.card__media { border-radius: var(--radius-sm); overflow: hidden; }\n.card__body  { color: var(--color-ink-soft); }\n.card__footer {\n  display: flex; gap: var(--space-3);\n  justify-content: space-between; align-items: center;\n}\n\n/* Modifier: a variant or state, double hyphen */\n.card--featured { border-color: var(--color-brand-300);\n                  box-shadow: var(--shadow-2); }\n.card.is-loading { opacity: 0.6; }"
+    },
+    {
+     "t": "p",
+     "text": "The convention: `block__element--modifier`. Every class is **flat** — one class per element, no nesting — which means every selector has specificity (0,1,0): a flat battlefield where source order and clear naming win instead of specificity arms races. The names travel: `.card__title` announces itself as *\"the title inside a card\"* in HTML, in DevTools, and in a pull request, without opening any other file. Two practical additions this book uses: a boolean state prefix (`is-loading`, `has-error`) for state modifiers, and compositional utilities (next section) for the last-mile tweaks BEM should not own."
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "When BEM hurts, it is telling you something",
+     "body": "If you are writing `.card__body__text__link--small`, the block is too big — split it (`.card` containing `.media` and `.btn`). If you are fighting to name an element, it may not be a component at all — a utility class or a bare element selector inside a scoped section may be the honest answer. BEM is a naming tool, not a religion."
+    },
+    {
+     "t": "h2",
+     "text": "12.3 @layer: the modern cascade contract"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "style.css declares the architecture in one line",
+     "code": "@layer reset, tokens, base, components, utilities;\n\n@import url(\"reset.css\")     layer(reset);\n@import url(\"tokens.css\")    layer(tokens);\n@import url(\"base.css\")      layer(base);\n@import url(\"sprout-ui.css\") layer(components);\n@import url(\"utilities.css\") layer(utilities);"
+    },
+    {
+     "t": "p",
+     "text": "Cascade layers make the architecture *enforceable*: rules in a later layer beat rules in an earlier one **regardless of specificity**. The one-liner above is the constitution of the stylesheet — reset loses to tokens loses to base loses to components loses to utilities — so a utility (`u-visually-hidden`) can override a component style with specificity (0,1,0), no `!important` required. Layers also mean third-party CSS can be imported into its own low-priority layer and never again wins a specificity fight it did not earn. This book's layers, in order: `reset`, `tokens`, `base` (element defaults: typography, landmarks), `components` (sprout-ui), `utilities` (one-job classes)."
+    },
+    {
+     "t": "h2",
+     "text": "12.4 The sprout-ui kit: the book's component inventory"
+    },
+    {
+     "t": "table",
+     "caption": "Table 12.1 — The sprout-ui kit built across Chapters 10–12",
+     "headers": [
+      "Component",
+      "Contract",
+      "Built with"
+     ],
+     "rows": [
+      [
+       ".btn (+ --primary/--ghost/--sm)",
+       "One button; variants for intent and size; states hover/focus/disabled",
+       "Tokens, transitions"
+      ],
+      [
+       ".card (+ __media/__title/__body/__footer)",
+       "Content container; optional media; equal-height via subgrid",
+       "Grid, tokens"
+      ],
+      [
+       ".badge",
+       "Small status pill; color via modifier",
+       "Radius pill, tokens"
+      ],
+      [
+       ".navbar",
+       "Brand + nav + actions; sticky; collapses to menu",
+       "Flexbox, sticky, container query"
+      ],
+      [
+       ".media",
+       "Avatar + rich text row",
+       "Flexbox"
+      ],
+      [
+       ".field (+ label/input/help/error)",
+       "Form control wrapper with error state",
+       "Form semantics, focus styles"
+      ],
+      [
+       ".section",
+       "Vertical band with token rhythm and optional alt background",
+       "Spacing scale"
+      ],
+      [
+       ".container",
+       "Centered, capped content column",
+       "min() pattern"
+      ],
+      [
+       ".u-* utilities",
+       "Single-purpose overrides (visually-hidden, text-center, mt-0…)",
+       "utilities layer"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The kit is deliberately small: nine components that cover most of SproutBox's needs, each verified in isolation on a gallery page (`sprout-ui/index.html`) before it is used anywhere. That gallery — a component playground with one instance of every piece in every state — is the cheapest quality system in front-end development: it is where you spot the missing focus style, the overflowing title, the broken hover state, *before* the component is scattered across twelve pages."
+    },
+    {
+     "t": "h2",
+     "text": "12.5 Composition: putting components together without tears"
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Two legal ways to combine components",
+     "code": "/* 1. A composition wrapper that arranges children (name it like one) */\n.hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--space-3);\n}\n\n/* 2. A documented variant, when one component genuinely adapts another */\n.card--with-btn .btn { margin-block-start: var(--space-2); }\n\n/* FORBIDDEN in this codebase: reaching into a component's guts\n   from page-specific CSS - it breaks the contract silently:\n.page-home .card .card__title { color: rebeccapurple; }  */"
+    },
+    {
+     "t": "p",
+     "text": "The rule: components may be *arranged* by parents and *configured* through documented modifiers — but a parent must never style a component's internals. That single discipline is what keeps a kit reusable across twenty pages: if `.card__title` only ever appears inside `sprout-ui.css`, you can restyle cards globally in one file and delete a page without breaking three others. Where a one-off is genuinely needed, it goes in a page-scoped layer with a page-prefixed class — visible, searchable, and honest about being local."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Components = structure + appearance + an explicit contract (accepted classes, states, edge behavior).",
+      "BEM (block__element--modifier) keeps specificity flat at (0,1,0) and names self-describing.",
+      "@layer reset, tokens, base, components, utilities makes architecture enforceable without !important.",
+      "A small verified kit (gallery page) beats a sprawling ad-hoc stylesheet.",
+      "Parents arrange and configure components; they never style component internals."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "n": 13,
+   "part": "Part IV — Craft and Production",
+   "title": "Accessibility, SEO and Performance",
+   "kicker": "The production gate: audits for every reader, every crawler, and every network — with the checklist SproutBox must pass before shipping.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — The three quality gates of professional front-end: **accessibility** (usable by everyone), **SEO** (findable and legible to crawlers), **performance** (fast on real devices and networks).",
+      "**Why** — They overlap almost perfectly: semantic HTML, contrast, labels, and image discipline are the same work done once. Skipping them excludes readers and customers measurably.",
+      "**When** — From Chapter 3 onward, continuously — then formally, as a gate, before shipping (Chapter 14).",
+      "**How** — Semantics first; a token-level contrast pass; keyboard and screen-reader smoke tests; Lighthouse; image and font budgets; Core Web Vitals."
+     ]
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-a11y.png",
+     "caption": "The ramp mindset: build the wide door, and everyone walks through it without asking.",
+     "width": 430
+    },
+    {
+     "t": "h2",
+     "text": "13.1 Accessibility: the mindset before the checklist"
+    },
+    {
+     "t": "p",
+     "text": "Accessibility (a11y) means a disabled reader gets the *same information and the same ability to act*. The mental model that makes it easy: the **WCAG POUR** principles — content must be **Perceivable** (not all readers see; some read by ear), **Operable** (not all readers use a mouse), **Understandable** (clear language, predictable behavior), **Robust** (works across browsers and assistive tech). The encouraging secret of this book: good semantics *are* accessibility. The landmark structure, labeled forms, alt text, heading hierarchy, and links-with-names you have practiced since Chapter 3 clear most of the audit before any specialist technique appears."
+    },
+    {
+     "t": "h2",
+     "text": "13.2 The five a11y techniques every site needs"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "**Visible focus.** Keyboard users must always see where they are. Never `outline: none` without a replacement; use `:focus-visible` so mouse clicks stay clean but Tab always shows a ring.",
+      "**Meaningful text everywhere.** Alt text on images (or `alt=\"\"` when decorative), link text that names its destination, `aria-current=\"page\"` on the active nav item.",
+      "**Labeled controls.** Every input has a visible `<label for>`; icons that act as buttons need `aria-label`.",
+      "**Respect reader settings.** `prefers-reduced-motion` (Chapter 11) and relative units (rem) so zoom works — a page that breaks at 200% zoom fails accessibility.",
+      "**Color with contrast, never color alone.** 4.5:1 for body text, 3:1 for large text and UI edges; pair every status color with text or an icon, not hue by itself."
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "title": "Focus, contrast-safe tokens, and visually-hidden text",
+     "code": ":focus-visible {\n  outline: 3px solid var(--color-brand-500);\n  outline-offset: 2px;      /* the ring never touches the text */\n}\n\n/* Screen-reader-only text: invisible visually, present semantically */\n.u-visually-hidden {\n  position: absolute;\n  width: 1px; height: 1px;\n  margin: -1px; padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n/* Example pairing: icon-only button */\n.menu-btn { /* has an SVG icon inside */ }\n.menu-btn .u-visually-hidden { }  <!-- \"Open the navigation menu\" -->"
+    },
+    {
+     "t": "h2",
+     "text": "13.3 The smoke tests: keyboard, screen reader, zoom"
+    },
+    {
+     "t": "p",
+     "text": "Three minutes of manual testing finds more issues than an hour of theory. **Keyboard**: unplug the mouse mentally — Tab through the whole page; every interactive element must be reachable and visibly focused, order must follow reading order, and Escape should close what Enter opens. **Screen reader**: every OS ships one (Narrator, VoiceOver, Orca); turn it on, arrow through your page, and listen to what it announces — this is the moment beginners truly understand what their landmarks and alt text are for. **Zoom**: 200% via browser zoom — if columns shatter or text clips, a fixed width or px-based font size is hiding somewhere."
+    },
+    {
+     "t": "h2",
+     "text": "13.4 SEO: being legible to machines"
+    },
+    {
+     "t": "table",
+     "caption": "Table 13.1 — The SEO metadata kit for SproutBox",
+     "headers": [
+      "Element",
+      "Purpose",
+      "Rule of thumb"
+     ],
+     "rows": [
+      [
+       "<title>",
+       "Tab text, search result headline",
+       "Unique per page; ~50-60 chars; brand last"
+      ],
+      [
+       "meta name=description",
+       "Search result snippet",
+       "One honest sentence, ~150 chars, unique per page"
+      ],
+      [
+       "Canonical URL (link rel=canonical)",
+       "The one true address of this page",
+       "Prevents duplicate-content splits"
+      ],
+      [
+       "Open Graph (og:title, og:description, og:image)",
+       "Link-preview cards in chats/social",
+       "og:image 1200×630, real artwork"
+      ],
+      [
+       "Heading hierarchy",
+       "Content outline for crawlers and readers",
+       "One h1, no skipped levels"
+      ],
+      [
+       "Descriptive URLs and link text",
+       "Both humans and crawlers skim URLs",
+       "/menu/meals not /p?id=8812"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "sproutbox/index.html — the metadata head, complete",
+     "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>SproutBox — Plant-powered meals, delivered weekly</title>\n  <meta name=\"description\" content=\"Chef-designed vegetarian meal\n    boxes with seasonal produce, delivered weekly across the city.\n    Pick a plan, skip a week, cancel anytime.\">\n  <link rel=\"canonical\" href=\"https://sproutbox.example/\">\n  <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\">\n  <meta property=\"og:title\" content=\"SproutBox — Plant-powered meals\">\n  <meta property=\"og:description\" content=\"Seasonal vegetarian meal\n    boxes, delivered weekly. Sample data site built for learning.\">\n  <meta property=\"og:image\" content=\"https://sproutbox.example/img/og-card.png\">\n  <meta property=\"og:type\" content=\"website\">\n</head>"
+    },
+    {
+     "t": "p",
+     "text": "Search engines reward the same work readers reward: fast pages, semantic markup, honest metadata, mobile-friendly layout. There is no trick to learn here — the book's conventions *are* the SEO strategy, plus the head shown above, plus (in production) a generated `sitemap.xml` and correct status codes. Beware the classic crawler mistake: client-side-only rendering of critical content. This book's pages are static HTML with real text in the response — crawlers get the full page on the first request, which is why the no-build-tool path is also the *robust* path."
+    },
+    {
+     "t": "h2",
+     "text": "13.5 Performance: budgets, vitals, and the honest wins"
+    },
+    {
+     "t": "p",
+     "text": "Performance is a budget, not a vibe. For a site like SproutBox: page weight under ~500KB total for first view, CSS under ~50KB, fonts under ~100KB (ideally zero — system fonts), images sized by `srcset` so a phone downloads phone-sized pixels. Measure with DevTools' **Network** panel (throttle to *Fast 3G*) and **Lighthouse** (Performance + Accessibility audits in one click). Google's **Core Web Vitals** give you the three numbers that matter: **LCP** (Largest Contentful Paint — how fast the main content appears; target under 2.5s), **CLS** (Cumulative Layout Shift — how much things jump; target under 0.1), **INP** (Interaction to Next Paint — how fast the page reacts; target under 200ms)."
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "title": "The five performance moves that fix 90% of sites",
+     "code": "<!-- 1. Reserve image space: no layout shift when the image lands -->\n<img src=\"img/hero-800.webp\" width=\"800\" height=\"533\"\n     alt=\"...\" loading=\"lazy\" decoding=\"async\">\n\n<!-- 2. Preload only the one critical asset -->\n<link rel=\"preload\" href=\"fonts/inter-var.woff2\" as=\"font\"\n      type=\"font/woff2\" crossorigin>\n\n<!-- 3. Modern image formats: webp/avif are dramatically smaller -->\n<picture>\n  <source type=\"image/avif\" srcset=\"img/hero-800.avif\">\n  <source type=\"image/webp\" srcset=\"img/hero-800.webp\">\n  <img src=\"img/hero-800.jpg\" alt=\"...\" width=\"800\" height=\"533\">\n</picture>\n\n<!-- 4. Defer scripts; the page never waits on JavaScript -->\n<script src=\"js/script.js\" defer></script>\n\n<!-- 5. One stylesheet, one layer system: one request, no dead weight -->\n<link rel=\"stylesheet\" href=\"css/style.css\">"
+    },
+    {
+     "t": "callout",
+     "variant": "tip",
+     "title": "CLS: the invisible villain",
+     "body": "Layout shift is the metric teams discover only after launch — a banner loads late and pushes the button the reader was about to click. Every fix is \"reserve the space\": width/height on images, aspect-ratio on embeds, transform (not margin) for anything that moves. Run Lighthouse once with 'Simulate' throttling before you ship, and CLS will never surprise you."
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "POUR: Perceivable, Operable, Understandable, Robust — semantics already cover most of it.",
+      "Focus-visible rings, real alt text, labeled controls, reduced-motion support, rem units for zoom.",
+      "Smoke tests: keyboard Tab-through, screen-reader pass, 200% zoom.",
+      "SEO = honest title/description/canonical/OG tags + semantic outline + static HTML.",
+      "Performance budgets + Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms).",
+      "The big wins: sized lazy images, one preloaded font, modern formats, deferred JS, one stylesheet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch14",
+   "n": 14,
+   "part": "Part IV — Craft and Production",
+   "title": "Shipping: Deployment and the Production Checklist",
+   "kicker": "Git, GitHub Actions, and GitHub Pages — the pipeline that turns SproutBox into a URL you can send to anyone, plus the final gate.",
+   "blocks": [
+    {
+     "t": "callout",
+     "variant": "four",
+     "title": "The Four Questions",
+     "items": [
+      "**What** — The path from laptop to live URL: version control (git), a host (GitHub Pages), and an automation (GitHub Actions) that builds and publishes on every push.",
+      "**Why** — Undeployed work is a rumor. A one-command pipeline makes shipping routine instead of terrifying, and makes every change reversible.",
+      "**When** — Set up in Chapter 14, used forever — deploy early and often is the habit that removes deploy fear entirely.",
+      "**How** — git init → GitHub repo → Actions workflow → npm-free static build → Pages URL, with base-path correctness verified."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.1 Git in five commands (the honest set)"
+    },
+    {
+     "t": "code",
+     "lang": "bash",
+     "title": "The git loop you will run hundreds of times",
+     "code": "git init                          # once: start tracking this folder\ngit add -A                        # stage the current state of everything\ngit commit -m \"Build SproutBox hero and features bands\"\n                                  # snapshot with a message future-you can read\ngit branch -M main                # name the primary branch\ngit remote add origin https://github.com/USERNAME/sproutbox.git\ngit push -u origin main           # upload; from now on: git push alone"
+    },
+    {
+     "t": "p",
+     "text": "Git is a time machine with opinions: a **commit** is a named snapshot you can always return to, a **branch** is a parallel line of history, a **push** publishes commits to a shared remote (GitHub). The professional rhythm — small commits, real messages, push often — is not bureaucracy; it is what makes a mistake a one-command rollback instead of a lost weekend. SproutBox ships as a plain static site, so no build step is strictly required — but the workflow below builds it the same way every CI system on earth would, and that habit scales to anything you build later."
+    },
+    {
+     "t": "h2",
+     "text": "14.2 GitHub Pages + Actions: the deploy pipeline"
+    },
+    {
+     "t": "figure",
+     "src": "diagrams/deploy-pipeline.png",
+     "caption": "Figure 14.1 — push → Actions → artifact → Pages CDN; every push redeploys.",
+     "width": 480
+    },
+    {
+     "t": "code",
+     "lang": "yaml",
+     "title": ".github/workflows/deploy.yml — the whole pipeline",
+     "code": "name: Deploy to GitHub Pages\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:            # also allow a manual button press\n\npermissions:\n  contents: read\n  pages: write\n  id-token: write\n\nconcurrency:\n  group: pages\n  cancel-in-progress: true\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - name: Install and build\n        run: |\n          npm ci\n          npm run build\n      - name: SPA fallback (copy index.html to 404.html)\n        run: cp dist/index.html dist/404.html\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: dist\n\n  deploy:\n    needs: build\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n      url: ${{ steps.deployment.outputs.page_url }}\n    steps:\n      - id: deployment\n        uses: actions/deploy-pages@v4"
+    },
+    {
+     "t": "p",
+     "text": "Read the workflow as a recipe executed by a fresh cloud machine on every push: check out the code, install Node 22 (with npm caching so it is fast), run the project's declared `build` script, copy `index.html` to `404.html` so client-side routes survive a refresh, upload the `dist/` folder as an artifact, and a second job publishes that artifact to GitHub Pages' CDN. The `permissions` block grants exactly the three scopes Pages needs — security reviewers (Chapter 13's mindset) read CI files too."
+    },
+    {
+     "t": "callout",
+     "variant": "warn",
+     "title": "The base-path trap (read this before your first deploy)",
+     "body": "Project pages are served at https://user.github.io/repo/ — a *subdirectory*. Any asset referenced as /css/style.css (leading slash) will 404 there, producing the classic blank page with a working localhost build. Reference paths relative to the document (css/style.css) or configure your tool's base path properly; the companion website in this repository demonstrates the full pattern with a VITE_BASE environment variable and a basename-configured router."
+    },
+    {
+     "t": "h2",
+     "text": "14.3 The final gate: SproutBox's pre-launch checklist"
+    },
+    {
+     "t": "table",
+     "caption": "Table 14.1 — The production checklist (print it, tape it somewhere)",
+     "headers": [
+      "Area",
+      "Check",
+      "Pass condition"
+     ],
+     "rows": [
+      [
+       "HTML",
+       "W3C validator on every page",
+       "Zero errors"
+      ],
+      [
+       "Semantic",
+       "One h1; landmarks; heading levels",
+       "Outline reads like a book"
+      ],
+      [
+       "A11y",
+       "Keyboard Tab-through + screen-reader pass",
+       "Everything reachable, named, focused"
+      ],
+      [
+       "A11y",
+       "Contrast pass at token level",
+       "4.5:1 body / 3:1 large + UI"
+      ],
+      [
+       "A11y",
+       "prefers-reduced-motion honored",
+       "No spin with the OS setting on"
+      ],
+      [
+       "Responsive",
+       "Device sweep 375 / 768 / 1024 / 1440px",
+       "No horizontal scroll at any width"
+      ],
+      [
+       "Responsive",
+       "200% zoom test",
+       "Layout survives, text wraps"
+      ],
+      [
+       "Performance",
+       "Lighthouse mobile run",
+       "90+; CLS < 0.1; LCP < 2.5s"
+      ],
+      [
+       "SEO",
+       "Unique title/description per page; OG card",
+       "Preview renders correctly in a chat app"
+      ],
+      [
+       "SEO",
+       "Favicon, canonical URL",
+       "Present and resolving"
+      ],
+      [
+       "Deploy",
+       "Base-relative paths; 404.html fallback",
+       "Deep-link refresh works on Pages"
+      ],
+      [
+       "Deploy",
+       "Workflow green on the latest push",
+       "Site URL loads over HTTPS"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.4 After launch: the habits that keep a site alive"
+    },
+    {
+     "t": "p",
+     "text": "Shipping is a milestone, not a finish line — the sites people actually use are alive because someone maintains them. Keep the rhythm: **small commits** (one band, one fix per commit — reviewable and revertable), **Lighthouse on every meaningful change** (regression caught in the pull request, not in a tweet), **real content reviews** (sample data must eventually become real data; the placeholder says so out loud), and a tiny **health routine** — once a month, run the full Table 14.1 checklist; it takes fifteen minutes and catches dependency rot, link rot, and contrast drift while they are still small. When you are ready to grow: analytics (privacy-respecting), a contact form behind a form service, and a staging branch to preview changes are the natural next three additions."
+    },
+    {
+     "t": "figure",
+     "src": "cartoons/cartoon-ship.png",
+     "caption": "Ship it. Then ship the next thing. The pipeline makes the second one easy.",
+     "width": 430
+    },
+    {
+     "t": "keybox",
+     "points": [
+      "Git rhythm: stage → commit with a real message → push; commits are your undo button.",
+      "GitHub Actions builds on every push and publishes dist/ to Pages; permissions are minimal.",
+      "Base paths are the #1 deployment bug: document-relative assets or a configured base, always.",
+      "The production checklist (validation, a11y, responsive sweep, Lighthouse, SEO, deploy) is the gate.",
+      "After launch: small commits, Lighthouse on changes, monthly checklist, honest sample data."
+     ]
+    }
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "id": "appendix-a",
+   "title": "Appendix A — The Cheat Sheets",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "One-page reference of the patterns this book uses most. These tables are meant to be photocopied onto your brain."
+    },
+    {
+     "t": "h2",
+     "text": "A.1 Selectors and cascade"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "You want to…",
+      "Reach for"
+     ],
+     "rows": [
+      [
+       "Style everything with a role",
+       ".class (BEM block)"
+      ],
+      [
+       "Style an element inside a component",
+       ".block__element"
+      ],
+      [
+       "Style a variant or state",
+       ".block--modifier / .is-state"
+      ],
+      [
+       "Group similar selectors",
+       ":is(h1, h2, h3)"
+      ],
+      [
+       "Override a component last-mile",
+       "utility class in the utilities layer"
+      ],
+      [
+       "Find who is winning a fight",
+       "DevTools Elements panel (crossed-out rules)"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "A.2 Layout decisions"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Layout problem",
+      "Solution"
+     ],
+     "rows": [
+      [
+       "Page skeleton with header/sidebar/main/footer",
+       "Grid + grid-template-areas"
+      ],
+      [
+       "Row or column of items",
+       "Flexbox"
+      ],
+      [
+       "Responsive card gallery, no queries",
+       "repeat(auto-fit, minmax(16rem, 1fr))"
+      ],
+      [
+       "Perfect centering",
+       "display:grid; place-items:center (or flexbox pair)"
+      ],
+      [
+       "Navbar: brand left, actions right",
+       "Flexbox + margin-inline-start:auto"
+      ],
+      [
+       "Equal-height cards with aligned internals",
+       "Grid + subgrid"
+      ],
+      [
+       "Content column with margins",
+       ".container: width:min(100% - 3rem, 64rem)"
+      ],
+      [
+       "Pinned header",
+       "position: sticky; top: 0; z-index page-level"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "A.3 Units, colors, motion"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Need",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Font size / spacing",
+       "rem (scale stops), never px for text"
+      ],
+      [
+       "Fluid width with gutters",
+       "min(100% - 3rem, Xrem)"
+      ],
+      [
+       "Full mobile height",
+       "min-height: 100dvh"
+      ],
+      [
+       "One hue, many stops",
+       "hsl ramp as tokens (--color-brand-*)"
+      ],
+      [
+       "Hover lift",
+       "transform: translateY(-1px) + transition tokens"
+      ],
+      [
+       "State feedback",
+       "transition listed properties, 150–300ms"
+      ],
+      [
+       "Respect motion settings",
+       "prefers-reduced-motion block in every sheet"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "A.4 The verification commands"
+    },
+    {
+     "t": "code",
+     "lang": "bash",
+     "title": "Everything you should be able to do from memory",
+     "code": "# Serve a project with live reload (VS Code Live Server) or:\nnpx serve .                    # static server on http://localhost:3000\n\n# Validate markup\n#   validator.w3.org -> paste URL or upload file\n\n# Quick responsive sweep (any Chromium browser)\n#   DevTools (F12) -> Toggle device toolbar -> 375 / 768 / 1024 / 1440\n\n# Audit performance + accessibility + SEO\n#   DevTools -> Lighthouse -> Mobile -> Analyze\n\n# Deploy\ngit add -A && git commit -m \"...\" && git push   # workflow does the rest"
+    }
+   ]
+  },
+  {
+   "id": "appendix-b",
+   "title": "Appendix B — Glossary",
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Term",
+      "Meaning in this book"
+     ],
+     "rows": [
+      [
+       "Accessibility (a11y)",
+       "Designing so disabled readers get the same information and abilities"
+      ],
+      [
+       "BEM",
+       "Naming convention: block__element--modifier, flat specificity"
+      ],
+      [
+       "Cascade",
+       "The rule-resolution algorithm: importance → layers → specificity → order"
+      ],
+      [
+       "CLS",
+       "Cumulative Layout Shift — how much the page jumps while loading"
+      ],
+      [
+       "Container query",
+       "@container: branching styles on a component's own width"
+      ],
+      [
+       "DevTools",
+       "The browser's built-in inspection suite (Elements, Network, Console…)"
+      ],
+      [
+       "DOM",
+       "Document Object Model — the live tree built from your HTML"
+      ],
+      [
+       "dvh/svh/lvh",
+       "Dynamic/smallest/largest viewport height units (mobile-safe)"
+      ],
+      [
+       "fr",
+       "Grid unit: a fraction of leftover space after fixed tracks"
+      ],
+      [
+       "LCP",
+       "Largest Contentful Paint — when the main content appears"
+      ],
+      [
+       "Landmarks",
+       "header, nav, main, section, article, aside, footer"
+      ],
+      [
+       "Normal flow",
+       "The default layout: blocks stack, inlines wrap"
+      ],
+      [
+       "Reflow / layout",
+       "The browser computing box geometry — triggered by size changes"
+      ],
+      [
+       "Responsive",
+       "One layout adapting to any screen: fluid base + additive queries"
+      ],
+      [
+       "Specificity",
+       "Selector weight tuple (ids, classes, types) compared left to right"
+      ],
+      [
+       "srcset / sizes",
+       "Image variants + slot width hints; the browser picks the cheapest"
+      ],
+      [
+       "Stacking context",
+       "A local z-index arena created by transform, opacity, filter…"
+      ],
+      [
+       "Token",
+       "Named design decision stored as a CSS custom property"
+      ],
+      [
+       "WCAG",
+       "Web Content Accessibility Guidelines — the a11y rulebook (POUR)"
+      ],
+      [
+       "Box model",
+       "Content + padding + border + margin; box-sizing decides what width means"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

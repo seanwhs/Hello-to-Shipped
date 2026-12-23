@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+
+  /* Respect readers who turn motion off (same rule the books teach). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .prose-book {
+    @apply max-w-[72ch];
+  }
+  .prose-book p {
+    @apply mb-4 leading-7 text-ink;
+  }
+  .skip-link {
+    @apply absolute left-4 top-0 z-[60] -translate-y-full rounded-b-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0;
+  }
+}
