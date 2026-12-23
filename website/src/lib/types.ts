@@ -87,6 +87,7 @@ export interface Manifest {
   books: BookMeta[];
   tutorials: TutorialMeta[];
   comics: { id: string; title: string; caption: string; file: string }[];
+  links: { id: string; title: string; url: string; category: string; description: string }[];
   videos: { id: string; title: string; url: string; category: string; description: string }[];
   stories: { id: string; title: string; description: string; text: string }[];
 }

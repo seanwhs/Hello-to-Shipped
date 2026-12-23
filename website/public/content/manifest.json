@@ -176,18 +176,25 @@
   ],
   "videos": [
     {
-      "id": "resource-mdn-learn-css",
-      "title": "MDN — Learn CSS (structured course with embedded demos)",
-      "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS",
-      "category": "reference",
-      "description": "Mozilla's structured CSS course — the canonical companion reading for the box model, selectors, and layout modules."
+      "id": "video-box-basics",
+      "title": "CSS margin and padding: the very basics",
+      "url": "https://www.youtube.com/watch?v=EhbZGV2dqZ4",
+      "category": "Kevin Powell",
+      "description": "Start here before the 3D Box-Model Lab."
     },
     {
-      "id": "resource-webdev-learn",
-      "title": "web.dev — Learn CSS (interactive, by the Chrome team)",
-      "url": "https://web.dev/learn/css",
-      "category": "interactive",
-      "description": "Google Chrome team's interactive CSS course; pairs well with Parts 4-8 of this series."
+      "id": "video-box-collapse",
+      "title": "Margin and padding deep dive",
+      "url": "https://www.youtube.com/watch?v=uEfH6qnFF6Y",
+      "category": "Kevin Powell",
+      "description": "Collapsing margins and box-sizing."
+    },
+    {
+      "id": "video-flexbox",
+      "title": "CSS Flexbox course",
+      "url": "https://www.youtube.com/watch?v=nbsz6muQRT4",
+      "category": "freeCodeCamp",
+      "description": "Pairs with Part 6."
     }
   ],
   "stories": [
@@ -202,6 +209,22 @@
       "title": "The Specificity Court",
       "description": "A short parable about a stylesheet that grew teeth — and the day it learned layers.",
       "text": "The stylesheet had grown teeth over two years: an ID here, an !important there, a 9999 somewhere near the bottom that everyone was afraid to remove. When the marketing team asked for a green button, Priya wrote .btn--green — and nothing happened. The button stayed orange, owned by a rule written the previous spring by someone who had left the company. In DevTools the truth was laid bare: crossed-out lines, specificity scores, one !important wearing a crown. She did not fight it. She deleted the crown, moved third-party styles into their own cascade layer, and declared the constitution at the top of the file: reset, tokens, base, components, utilities. The green button worked the first time. The senior engineer said 'you fixed it the boring way' — and Priya took it as the compliment it was."
+    }
+  ],
+  "links": [
+    {
+      "id": "resource-mdn-learn-css",
+      "title": "MDN — Learn CSS (structured course with embedded demos)",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS",
+      "category": "reference",
+      "description": "Mozilla's structured CSS course — the canonical companion reading for the box model, selectors, and layout modules."
+    },
+    {
+      "id": "resource-webdev-learn",
+      "title": "web.dev — Learn CSS (interactive, by the Chrome team)",
+      "url": "https://web.dev/learn/css",
+      "category": "interactive",
+      "description": "Google Chrome team's interactive CSS course; pairs well with Parts 4-8 of this series."
     }
   ]
 }

@@ -1,6 +1,6 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Html, RoundedBox } from "@react-three/drei";
+import { OrbitControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
 // ── The educational model ────────────────────────────────────────────────────
@@ -45,6 +45,39 @@ export const LAYERS: LayerSpec[] = [
   },
 ];
 
+// Labels live inside the 3D scene (no DOM overlay), drawn on top of the layers.
+function Label({ text, color, active }: { text: string; color: string; active?: boolean }) {
+  const texture = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 72;
+    const g = c.getContext("2d")!;
+    g.fillStyle = active ? color : "#FBF8F1";
+    g.strokeStyle = color;
+    g.lineWidth = 6;
+    g.beginPath();
+    g.roundRect(4, 4, 248, 64, 32);
+    g.fill();
+    g.stroke();
+    g.fillStyle = active ? "#fff" : "#1E2B28";
+    g.font = "bold 32px sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(text, 128, 38);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, [text, color, active]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return (
+    <sprite position={[0, 0.3, 2.3]} scale={[1.45, 0.41, 1]} renderOrder={1}>
+      <spriteMaterial map={texture} depthTest={false} />
+    </sprite>
+  );
+}
+
+const layerY = (i: number) => 1.5 - i * 1.15;
+
 // ── Learn mode: the exploded box model ───────────────────────────────────────
 function ExplodedBox({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
   const group = useRef<THREE.Group>(null);
@@ -56,7 +89,7 @@ function ExplodedBox({ selected, onSelect }: { selected: string | null; onSelect
   return (
     <group ref={group}>
       {LAYERS.map((layer, i) => {
-        const y = 2.2 - i * 1.45; // explode vertically: margin at top
+        const y = layerY(i); // explode vertically: margin at top
         const isSel = selected === layer.id;
         return (
           <mesh
@@ -77,23 +110,7 @@ function ExplodedBox({ selected, onSelect }: { selected: string | null; onSelect
               emissive={isSel ? layer.color : "#000000"}
               emissiveIntensity={isSel ? 0.35 : 0}
             />
-            <Html center distanceFactor={10} position={[0, 0.45, 0]}>
-              <span
-                style={{
-                  background: isSel ? layer.color : "#FBF8F1",
-                  color: isSel ? "#fff" : "#1E2B28",
-                  border: `1.5px solid ${layer.color}`,
-                  borderRadius: 999,
-                  padding: "2px 10px",
-                  fontSize: 12,
-                  fontWeight: 700,
-                  whiteSpace: "nowrap",
-                  userSelect: "none",
-                }}
-              >
-                {layer.label}
-              </span>
-            </Html>
+            <Label text={layer.label} color={layer.color} active={isSel} />
           </mesh>
         );
       })}
@@ -107,7 +124,7 @@ export interface Challenge {
   padding: number;
   border: number;
 }
-// border-box arithmetic, straight from the books:
+// content-box arithmetic: padding and border add to the declared width.
 export const totalWidth = (c: Challenge) => c.content + 2 * c.padding + 2 * c.border;
 
 function SpecBox({ c, ok }: { c: Challenge; ok: boolean }) {
@@ -140,18 +157,18 @@ export interface QuizQuestion {
   explain: string;
 }
 export const QUIZ: QuizQuestion[] = [
-  { question: "Which layer does `width` measure under `box-sizing: content-box`?", answer: "content", explain: "content-box sizes the content layer only; padding and border add on top — the classic 244px surprise." },
+  { question: "Which layer does width measure under box-sizing: content-box?", answer: "content", explain: "content-box sizes the content layer only; padding and border add on top — the classic 244px surprise." },
   { question: "Which layer is transparent and pushes neighbors away?", answer: "margin", explain: "Margin is outside the border, never painted, and collapses with adjacent vertical margins." },
   { question: "Which layer is painted with the element's own background?", answer: "padding", explain: "Padding is inside the element, so its background shows; margin shows the parent's background." },
   { question: "Which layer adds to the clickable area of a button?", answer: "padding", explain: "Padding grows the interactive box — that is why comfortable buttons have generous padding." },
   { question: "Which layer is the visible edge itself?", answer: "border", explain: "The border is drawn between padding and margin — width, style, and color in one declaration." },
-  { question: "Under `border-box`, what does `width: 200px` include?", answer: "border", explain: "border-box makes width cover content + padding + border; padding eats inward instead of growing outward." },
+  { question: "Under border-box with a fixed width, which layer shrinks when you add padding?", answer: "content", explain: "The declared width stays the same, so the extra padding is taken out of the content area." },
 ];
 
 // ── Scene wrapper shared by all modes ────────────────────────────────────────
 export function Scene({ children }: { children: React.ReactNode }) {
   return (
-    <Canvas camera={{ position: [5.5, 3.4, 7], fov: 42 }} dpr={[1, 2]}>
+    <Canvas camera={{ position: [5, 4, 8], fov: 42 }} dpr={[1, 2]}>
       <color attach="background" args={["#FBF8F1"]} />
       <fog attach="fog" args={["#FBF8F1", 14, 26]} />
       <ambientLight intensity={0.75} />
@@ -160,6 +177,7 @@ export function Scene({ children }: { children: React.ReactNode }) {
       {children}
       <OrbitControls
         enablePan={false}
+        enableZoom={false}
         minDistance={4}
         maxDistance={16}
         maxPolarAngle={Math.PI / 1.9}
@@ -187,11 +205,10 @@ export function ChallengeScene({ c, ok }: { c: Challenge; ok: boolean }) {
 }
 
 export function QuizScene({ onPick }: { answer?: LayerSpec["id"]; onPick: (id: LayerSpec["id"]) => void }) {
-  const colors = useMemo(() => Object.fromEntries(LAYERS.map((l) => [l.id, l.color])), []);
   return (
     <Scene>
       {LAYERS.map((layer, i) => {
-        const y = 2.2 - i * 1.45;
+        const y = layerY(i);
         return (
           <mesh
             key={layer.id}
@@ -204,23 +221,8 @@ export function QuizScene({ onPick }: { answer?: LayerSpec["id"]; onPick: (id: L
             onPointerOut={() => (document.body.style.cursor = "auto")}
           >
             <boxGeometry args={[layer.size, 0.55, layer.size]} />
-            <meshStandardMaterial color={colors[layer.id]} transparent opacity={0.88} />
-            <Html center distanceFactor={10} position={[0, 0.45, 0]}>
-              <span
-                style={{
-                  background: "#FBF8F1",
-                  border: `1.5px solid ${colors[layer.id]}`,
-                  borderRadius: 999,
-                  padding: "2px 10px",
-                  fontSize: 12,
-                  fontWeight: 700,
-                  whiteSpace: "nowrap",
-                  userSelect: "none",
-                }}
-              >
-                {layer.label}
-              </span>
-            </Html>
+            <meshStandardMaterial color={layer.color} transparent opacity={0.88} />
+            <Label text={layer.label} color={layer.color} />
           </mesh>
         );
       })}

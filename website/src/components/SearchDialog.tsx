@@ -36,7 +36,7 @@ export function SearchDialog({
         try {
           const data: BookData = await loadBook(meta.id);
           for (const sec of data.front) {
-            hits.push({ kind: "book", title: sec.title, subtitle: data.title, target: `/books/${meta.id}` });
+            hits.push({ kind: "book", title: sec.title, subtitle: data.title, target: `/books/${meta.id}?chapter=${sec.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` });
           }
           for (const ch of data.chapters) {
             hits.push({
@@ -47,7 +47,7 @@ export function SearchDialog({
             });
           }
           for (const ap of data.appendices ?? []) {
-            hits.push({ kind: "book", title: ap.title, subtitle: data.title, target: `/books/${meta.id}` });
+            hits.push({ kind: "book", title: ap.title, subtitle: data.title, target: `/books/${meta.id}?chapter=${ap.id}` });
           }
         } catch {
           // Content load failure should never break the search dialog.

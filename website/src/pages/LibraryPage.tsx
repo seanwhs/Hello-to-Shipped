@@ -47,6 +47,9 @@ function seededItems(): LibraryItem[] {
   for (const v of manifest.videos) {
     items.push({ id: v.id, title: v.title, category: "video", url: v.url, description: `${v.category} · ${v.description}`, source: "seeded" });
   }
+  for (const l of manifest.links) {
+    items.push({ id: l.id, title: l.title, category: "link", url: l.url, description: `Reading · ${l.description}`, source: "seeded" });
+  }
   for (const s of manifest.stories) {
     items.push({ id: s.id, title: s.title, category: "story", description: s.description, source: "seeded" });
   }
@@ -178,7 +181,7 @@ export function LibraryPage() {
         <Badge variant="secondary" className="mb-3">Uploader · IndexedDB · manifest export/import</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Community Library</h1>
         <p className="mt-3 leading-7 text-ink-soft">
-          Browse the seeded library — concept comics from the books, curated video links, and learning
+          Browse the seeded library — concept comics from the books, videos, reading links, and learning
           stories — or add your own books (.docx/.pdf), documents (.md/.txt), comics (images), videos
           (.mp4/links), and stories. Uploads persist in your browser via IndexedDB and can be exported as a
           JSON manifest to commit back to the repository.
@@ -312,19 +315,28 @@ export function LibraryPage() {
                   {detail.size ? ` · ${formatBytes(detail.size)}` : ""}
                 </DialogDescription>
               </DialogHeader>
-              <div className="max-h-72 overflow-y-auto rounded-lg border border-ink/10 bg-white p-4 text-sm leading-6 text-ink">
+              <div className="max-h-[60vh] overflow-y-auto rounded-lg border border-ink/10 bg-white p-4 text-sm leading-6 text-ink">
                 {detail.category === "comic" && detail.file && (
                   <img src={withBase(detail.file)} alt={detail.title} className="mx-auto max-w-full rounded-lg" loading="lazy" />
                 )}
                 {detail.category === "story" && manifest.stories.find((s) => s.id === detail.id)?.text}
                 {detail.category === "video" && (
                   <p>
+                    {detail.url?.includes("youtube.com/watch?v=") && (
+                      <iframe
+                        className="mb-3 aspect-video w-full rounded-lg"
+                        src={`https://www.youtube-nocookie.com/embed/${new URL(detail.url).searchParams.get("v")}`}
+                        title={detail.title}
+                        allow="encrypted-media; picture-in-picture; fullscreen"
+                        allowFullScreen
+                      />
+                    )}
                     {detail.description}
                     {detail.url && (
                       <>
                         <br />
                         <a className="font-semibold text-brand-700 hover:underline" href={detail.url} target="_blank" rel="noreferrer noopener">
-                          Open the video ↗
+                          Watch on YouTube ↗
                         </a>
                       </>
                     )}

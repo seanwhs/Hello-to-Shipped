@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 const rand = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 function makeChallenge(): Challenge {
-  // Targets are solvable integers; the arithmetic is border-box (Ch. 5).
-  return { content: rand(80, 200), padding: rand(8, 32), border: rand(1, 6) };
+  // The player is given padding and border, and solves for the content width.
+  return { content: rand(80, 190), padding: rand(8, 32), border: rand(1, 6) };
 }
 
 export function GamePage() {
@@ -34,32 +34,35 @@ export function GamePage() {
   const [qIndex, setQIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [quizScore, setQuizScore] = useState(0);
+  const finished = qIndex >= QUIZ.length;
   const question = QUIZ[qIndex % QUIZ.length];
 
   const target = totalWidth(challenge);
-  const current = totalWidth(spec);
+  const current = totalWidth({ ...challenge, content: spec.content });
   const ok = current === target;
   const selectedLayer = useMemo(() => LAYERS.find((l) => l.id === selected) ?? null, [selected]);
 
   const checkChallenge = () => {
-    setRounds((r) => r + 1);
+    setSolvedAt(Date.now());
+    // Each target counts once: score on the first correct check.
     if (ok) {
       setScore((s) => s + 1);
-      setSolvedAt(Date.now());
     }
   };
   const nextChallenge = () => {
     setChallenge(makeChallenge());
     setSolvedAt(null);
+    setRounds((r) => r + 1);
   };
 
   const pick = (id: string) => {
+    if (picked !== null || finished) return; // one answer per question
     setPicked(id);
     if (id === question.answer) setQuizScore((s) => s + 1);
   };
   const nextQuestion = () => {
     setPicked(null);
-    setQIndex((q) => (q + 1) % QUIZ.length);
+    setQIndex((q) => q + 1);
   };
 
   return (
@@ -75,6 +78,11 @@ export function GamePage() {
           the Quiz. Everything here maps to Chapter 5 of the Main Book and Lab 04 of the Workbook.
         </p>
       </header>
+
+      <p className="mb-4 text-sm text-ink">
+        <strong>How to play:</strong> 1. Learn the four layers. 2. In Challenge, size a box to match a
+        target. 3. Take the six-question Quiz.
+      </p>
 
       <Tabs defaultValue="learn" className="w-full">
         <TabsList className="mb-4">
@@ -133,7 +141,7 @@ export function GamePage() {
                 </Card>
               ) : (
                 <p className="rounded-xl border border-dashed border-brand-300 p-4 text-sm text-ink-soft">
-                  Drag to orbit, scroll to zoom, and click a layer to learn what it does.
+                  Click a layer in the picture or in the list above to learn what it does. Drag to rotate.
                 </p>
               )}
             </div>
@@ -145,24 +153,25 @@ export function GamePage() {
           <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
             <Card className="overflow-hidden">
               <div className="h-[26rem] sm:h-[30rem]">
-                <ChallengeScene c={spec} ok={ok} />
+                <ChallengeScene c={{ ...challenge, content: spec.content }} ok={solvedAt !== null && ok} />
               </div>
             </Card>
             <div className="space-y-4">
               <Card>
                 <CardContent className="p-5">
-                  <p className="text-sm font-bold uppercase tracking-wide text-ink-faint">Target (border-box)</p>
+                  <p className="text-sm font-bold uppercase tracking-wide text-ink-faint">Make the box this wide</p>
                   <p className="mt-1 text-3xl font-bold text-brand-700">
                     {target}px
                   </p>
                   <p className="mt-1 text-xs text-ink-soft">
-                    content {challenge.content} + 2×{challenge.padding} padding + 2×{challenge.border} border
+                    box-sizing: content-box · padding {challenge.padding}px per side · border {challenge.border}px per side
                   </p>
                   <div className="mt-4 space-y-3">
                     <label className="block text-sm font-semibold text-ink">
                       Content width: <span className="font-mono text-brand-700">{spec.content}px</span>
                       <input
                         type="range"
+                        disabled={solvedAt !== null && ok} // a solved box scores only once
                         min={8}
                         max={220}
                         value={spec.content}
@@ -170,42 +179,17 @@ export function GamePage() {
                         className="mt-1 w-full accent-brand-500"
                       />
                     </label>
-                    <label className="block text-sm font-semibold text-ink">
-                      Padding (per side): <span className="font-mono text-brand-700">{spec.padding}px</span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={40}
-                        value={spec.padding}
-                        onChange={(e) => { setSpec({ ...spec, padding: Number(e.target.value) }); setSolvedAt(null); }}
-                        className="mt-1 w-full accent-brand-500"
-                      />
-                    </label>
-                    <label className="block text-sm font-semibold text-ink">
-                      Border (per side): <span className="font-mono text-brand-700">{spec.border}px</span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={10}
-                        value={spec.border}
-                        onChange={(e) => { setSpec({ ...spec, border: Number(e.target.value) }); setSolvedAt(null); }}
-                        className="mt-1 w-full accent-brand-500"
-                      />
-                    </label>
                   </div>
-                  <p className="mt-3 rounded-lg bg-brand-50 px-3 py-2 text-sm text-ink">
-                    Your box renders at{" "}
-                    <span className={cn("font-mono font-bold", ok ? "text-brand-700" : "text-accent-ink")}>
-                      {current}px
-                    </span>{" "}
-                    — width + 2×padding + 2×border.
+                  <p className="mt-3 text-sm leading-6 text-ink-soft">
+                    How to play: drag the slider until content + both paddings + both borders equals
+                    the target, then press Check answer.
                   </p>
                   <div className="mt-3 flex gap-2">
-                    <Button size="sm" onClick={checkChallenge} disabled={solvedAt !== null}>
+                    <Button size="sm" onClick={checkChallenge} disabled={solvedAt !== null && ok}>
                       Check answer
                     </Button>
                     <Button size="sm" variant="outline" onClick={nextChallenge}>
-                      <RotateCcw className="h-4 w-4" aria-hidden /> New target
+                      <RotateCcw className="h-4 w-4" aria-hidden /> Next box
                     </Button>
                   </div>
                 </CardContent>
@@ -213,19 +197,19 @@ export function GamePage() {
               <Card>
                 <CardContent className="p-5">
                   <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                    <Trophy className="h-4 w-4 text-gold-ink" aria-hidden /> Score: {score}/{rounds}
+                    <Trophy className="h-4 w-4 text-gold-ink" aria-hidden /> Solved: {score} · Skipped: {Math.max(rounds - score, 0)}
                   </p>
                   {solvedAt !== null && (
                     <p className={cn("mt-2 flex items-center gap-2 text-sm font-semibold", ok ? "text-brand-700" : "text-accent-ink")}>
                       {ok ? (
                         <>
                           <PartyPopper className="h-4 w-4" aria-hidden />
-                          Nailed it — the box snapped green at exactly {target}px.
+                          Correct, exactly {target}px. Press Next box.
                         </>
                       ) : (
                         <>
                           <XCircle className="h-4 w-4" aria-hidden />
-                          Not {target}px yet — check your arithmetic (remember: both sides count).
+                          Your box is {current}px, not {target}px. Count both sides.
                         </>
                       )}
                     </p>
@@ -253,9 +237,16 @@ export function GamePage() {
               <Card>
                 <CardContent className="p-5">
                   <p className="text-xs font-bold uppercase tracking-wide text-ink-faint">
-                    Question {qIndex + 1} of {QUIZ.length}
+                    {finished ? "Quiz finished" : `Question ${qIndex + 1} of ${QUIZ.length}`}
                   </p>
-                  <p className="mt-2 text-sm font-semibold leading-6 text-ink">{question.question}</p>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-ink">
+                    {finished ? `You scored ${quizScore} of ${QUIZ.length}.` : question.question}
+                  </p>
+                  {finished && (
+                    <Button size="sm" className="mt-3" onClick={() => { setQIndex(0); setQuizScore(0); setPicked(null); }}>
+                      Play again
+                    </Button>
+                  )}
                   <p className="mt-2 text-xs text-ink-soft">
                     Click the matching layer in the 3D scene (or a chip below).
                   </p>
@@ -264,7 +255,7 @@ export function GamePage() {
                       <button
                         key={l.id}
                         onClick={() => pick(l.id)}
-                        disabled={picked !== null}
+                        disabled={picked !== null || finished}
                         className="rounded-full border border-ink/15 px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-brand-50 disabled:opacity-50"
                       >
                         {l.label}
@@ -287,7 +278,7 @@ export function GamePage() {
                       </p>
                       <p className="mt-1 text-ink-soft">{question.explain}</p>
                       <Button size="sm" className="mt-3" onClick={nextQuestion}>
-                        Next question
+                        {qIndex === QUIZ.length - 1 ? "See my score" : "Next question"}
                       </Button>
                     </div>
                   )}
